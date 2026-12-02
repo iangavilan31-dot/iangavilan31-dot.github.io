@@ -1,57 +1,57 @@
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
-import path from 'node:path';
+import { access, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { route } from './src/catalog-pages.mjs';
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
-const html = await readFile(path.join(root, 'index.html'), 'utf8');
-for (const ref of html.matchAll(/(?:href|src)="(\.\/[^"?#]+)/g)) await access(path.join(root, ref[1]));
-await access(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/experience.js'));
-const data = JSON.parse(await readFile(path.join(root, 'data/projects.json'), 'utf8'));
-const projects = Array.isArray(data) ? data : data.projects;
-const stories = JSON.parse(await readFile(path.join(root, 'data/game-stories.json'), 'utf8'));
-assert.ok(Array.isArray(projects) && projects.length, 'The collection must have projects.');
-const ids = new Set();
-for (const project of projects) {
-  assert.ok(project.id && project.title && project.summary, `Missing project identity or summary: ${project.id}`);
-  assert.ok(!ids.has(project.id), `Duplicate ID: ${project.id}`);
-  ids.add(project.id);
-  assert.ok(['Web', 'Apps', 'Games', 'Creative', 'Research'].includes(project.category), `Unknown category: ${project.category}`);
-  for (const key of ['url', 'downloadUrl', 'sourceUrl', 'image', 'videoPoster', 'mascot', 'mascotSheet', 'video']) {
-    if (!project[key]) continue;
-    assert.ok(!/^\s*(javascript|data|file):/i.test(project[key]), `Unsafe ${key} on ${project.id}`);
-    if (!/^[a-z]+:\/\//i.test(project[key]) && !project[key].startsWith('//')) {
-      const local = project[key].split(/[?#]/)[0];
-      await access(path.join(root, local));
+const dist = fileURLToPath(new URL('./dist/', import.meta.url));
+const read = name => readFile(path.join(dist, name), 'utf8');
+const [projects, stories, home] = await Promise.all([
+  read('data/projects.json').then(JSON.parse), read('data/game-stories.json').then(JSON.parse), read('index.html'),
+]);
+assert.ok(projects.length && new Set(projects.map(p=>p.id)).size === projects.length, 'Expected unique project IDs');
+assert.equal((home.match(/<li data-project /g) || []).length, projects.length, 'Index count');
+const origin = 'https://iangavilan31-dot.github.io';
+const checked = new Set();
+async function checkLocal(value, page='/') {
+  if (!value || value.startsWith('#') || value.startsWith('mailto:')) return;
+  const url = new URL(value, origin + page);
+  assert.ok(['https:', 'http:'].includes(url.protocol), `Invalid link ${value}`);
+  // Same-domain project sites outside this distribution have their own Pages repositories.
+  if (url.origin !== origin || /^https?:/.test(value)) return;
+  const target = path.join(dist, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
+  if (!checked.has(target)) { await access(target); checked.add(target); }
+}
+async function checkHtml(html, page) {
+  for (const match of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) await checkLocal(match[1], page);
+  for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`), `Missing anchor ${match[1]} in ${page}`);
+}
+await checkHtml(home,'/');
+await checkLocal('/.nojekyll');
+for (const p of projects) {
+  assert.ok(p.id && p.title && p.summary && p.status, 'Missing project identity');
+  assert.ok(['Games','Web','Apps','Creative','Research'].includes(p.category), p.id);
+  const page = route(p,stories), html = await read(path.join(page,'index.html'));
+  assert.ok(home.includes(`href="${page}"`) && html.includes('<h1>'), p.id);
+  await checkHtml(html,page);
+  for (const key of ['url','downloadUrl','sourceUrl','image','videoPoster','mascot','mascotSheet','video']) await checkLocal(p[key]);
+  if (p.reel) {
+    assert.ok(p.video && p.videoPoster && p.reel.duration > 0, `Incomplete reel: ${p.id}`);
+    let previous=-1;
+    for (const chapter of p.reel.chapters) {
+      assert.ok(chapter.time>previous && chapter.time>=0 && chapter.time<p.reel.duration && chapter.title && chapter.description,p.id);
+      previous=chapter.time;
     }
+    const info=await stat(path.join(dist,p.video));
+    assert.ok(info.size>0,p.id);
   }
-  if (project.category === 'Games') {
-    const story = stories[project.id];
-    assert.ok(story && story.question && story.approach && story.practice && story.scope && story.reflection, `Incomplete story: ${project.id}`);
-    assert.ok(story.steps?.length >= 2 && story.steps.every(step => step.title && step.body), `Missing build process: ${project.id}`);
-    assert.ok(story.skills?.length >= 2, `Missing skills: ${project.id}`);
-    const guide = await readFile(path.join(root, 'making', project.id, 'index.html'), 'utf8');
-    assert.ok(guide.includes('id="the-build"') && guide.includes('id="the-practice"'), `Incomplete guide page: ${project.id}`);
-    for (const ref of guide.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) {
-      const target = path.join(root, ref[1]);
-      await access(target);
-    }
-  }
-  if (project.reel) {
-    assert.ok(project.video && project.videoPoster && project.reel.duration > 0, `Invalid reel: ${project.id}`);
-    let previousTime = -1;
-    for (const chapter of project.reel.chapters) {
-      assert.ok(Number.isFinite(chapter.time) && chapter.time >= 0 && chapter.time > previousTime && chapter.time < project.reel.duration && chapter.title && chapter.description, `Invalid reel chapter: ${project.id}`);
-      previousTime = chapter.time;
-    }
-  }
-  if (project.comparison) {
-    for (const key of ['before', 'after']) {
-      const url = project.comparison[key];
-      assert.ok(typeof url === 'string' && url, `Missing comparison ${key} on ${project.id}`);
-      assert.ok(!/^\s*(javascript|data|file):/i.test(url), `Unsafe comparison ${key} on ${project.id}`);
-      if (!/^[a-z]+:\/\//i.test(url) && !url.startsWith('//')) await access(path.join(root, url.split(/[?#]/)[0]));
-    }
+  if (stories[p.id]) {
+    const story=stories[p.id];
+    assert.ok(story.question && story.practice && story.scope && story.approach && story.reflection, p.id);
+    assert.ok(story.steps.length>=2 && story.steps.every(s=>s.title&&s.body) && story.skills.length>=2,p.id);
+    assert.ok(html.includes('id="the-build"') && html.includes('id="the-practice"'),p.id);
   }
 }
-console.log(`Portfolio checks passed: ${projects.length} projects, ${Object.keys(stories).length} game guides, ${projects.filter(project => project.reel).length} chaptered reels; local assets and destinations exist.`);
+const moon=projects.find(p=>p.id==='moonbite');
+assert.ok(moon?.video && !moon.url && !moon.downloadUrl && !moon.sourceUrl, 'Moonbite is a private prototype with a public reel');
+console.log(`Verified ${projects.length} project pages, ${Object.keys(stories).length} development guides, and ${checked.size} local destinations and media assets.`);
