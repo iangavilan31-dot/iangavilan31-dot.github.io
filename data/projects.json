@@ -285,14 +285,14 @@
     "status": "Live demo",
     "url": "https://leah-gavilan.pages.dev",
     "downloadUrl": "",
-    "sourceUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/leah-gavilan-",
     "image": "./assets/project-leah-gavilan.jpg",
     "tags": [
       "Artist website",
       "Vite"
     ],
     "featured": false,
-    "detail": "An artist’s portfolio with room for the photographs, performances, and writing to speak.",
+    "detail": "Photographs, performances and writing share the live portfolio. The source link opens Leah’s academic edition, a separate Next.js site with pages for music, writing and community work.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -306,14 +306,14 @@
     "status": "Live demo",
     "url": "https://gavika.pages.dev",
     "downloadUrl": "",
-    "sourceUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/gavika-studio",
     "image": "./assets/project-gavika.jpg",
     "tags": [
       "WebGL",
       "Studio website"
     ],
     "featured": false,
-    "detail": "A studio website told through a continuous film of particles and scroll-driven transitions.",
+    "detail": "The live site unfolds as a continuous film of particles. The source link opens a separate Next.js design for the same studio, structured as six scroll-driven scenes.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -411,7 +411,7 @@
     "status": "Live demo",
     "url": "https://iangavilan31-dot.github.io/nox/",
     "downloadUrl": "",
-    "sourceUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/nox",
     "image": "./assets/project-nox.jpg",
     "tags": [
       "Canvas",
@@ -432,7 +432,7 @@
     "status": "Live demo",
     "url": "https://iangavilan31-dot.github.io/lumen/",
     "downloadUrl": "",
-    "sourceUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/lumen",
     "image": "./assets/project-lumen.jpg",
     "tags": [
       "Canvas",
@@ -1062,7 +1062,7 @@
     "status": "Live demo",
     "url": "./projects/writers-mark/",
     "downloadUrl": "",
-    "sourceUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/writers-mark-website",
     "image": "./assets/project-writers-mark.jpg",
     "tags": [
       "Next.js",
@@ -1528,7 +1528,7 @@
     "category": "Games",
     "summary": "A small gardener on a spherical moon. Plant, water, explore, and survive what grows after dark.",
     "status": "Private prototype",
-    "url": "https://moonbite-garden-survival.gamerboyhi13.chatgpt.site",
+    "url": "",
     "downloadUrl": "",
     "sourceUrl": "",
     "image": "./assets/project-moonbite.png",
@@ -1541,7 +1541,7 @@
     "detail": {
       "Idea": "A tiny garden with a whole moon to wander around.",
       "Work": "A farming survival game on a real 3D spherical moon, with surface-aligned movement, planting, watering and combat. The little world can be explored around its poles and far side.",
-      "Try": "The preview shows the gardener on the moon. The linked hosted prototype requires the owner’s existing access; it is not a public release.",
+      "Try": "Watch the 12-second gameplay reel to see the gardener circle the moon, plant a seed and water the bed.",
       "Development": "An original illustrated world with plants rooted to the sphere, moisture feedback and a growing set of survival interactions."
     },
     "mascot": "",
@@ -1569,5 +1569,194 @@
         }
       ]
     }
+  },
+  {
+    "id": "inside-the-performance",
+    "title": "Inside the Performance",
+    "category": "Research",
+    "summary": "Why does vibrato sound expressive? Hear a sustained note change as its pitch moves.",
+    "status": "Live demo",
+    "url": "https://iangavilan31-dot.github.io/inside-the-performance/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/inside-the-performance",
+    "image": "https://iangavilan31-dot.github.io/inside-the-performance/assets/report-results.webp",
+    "tags": [
+      "Viola",
+      "Audio analysis"
+    ],
+    "featured": false,
+    "detail": "Compare vibrato settings by ear, then follow measured pitch traces from my viola performance of Kenji Bunch’s Blue Hour Duo. The study and its audio appendix are available with the recording.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "gh-studio",
+    "title": "G&H Studio",
+    "category": "Web",
+    "summary": "Rain falls across a layered landscape on an early studio site for Ian Gavilan and Luka Hernandez.",
+    "status": "Source available",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/gh-studio",
+    "image": "",
+    "tags": [
+      "React",
+      "Canvas"
+    ],
+    "featured": false,
+    "detail": "The two-person studio site pairs a canvas rain effect with scenery that shifts as the pointer moves. The source includes the work, team and contact pages as sections of the same view.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "trading-lab",
+    "title": "Trading Lab",
+    "category": "Research",
+    "summary": "A set of Python tools for testing a strategy against new market observations.",
+    "status": "Research",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/trading_lab",
+    "image": "",
+    "tags": [
+      "Python",
+      "Forward testing"
+    ],
+    "featured": false,
+    "detail": "An archivist inventories datasets. A forward tester runs simulations, while a reporting script collects results across markets.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "quantdesk",
+    "title": "QuantDesk",
+    "category": "Research",
+    "summary": "A terminal for testing how trading strategies behave once fees and slippage enter the picture.",
+    "status": "Research",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/gh-studio/tree/day-trading-bot-dashboard/quantdesk",
+    "image": "",
+    "tags": [
+      "Backtesting",
+      "Paper trading"
+    ],
+    "featured": false,
+    "detail": "The engine compares historical backtests with walk-forward results and paper trading. A dashboard brings the strategies, execution assumptions and risk checks together.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "moonrest",
+    "title": "Moonrest",
+    "category": "Games",
+    "summary": "A sleeping village, 37 unlit lamps and one night to walk the lamplighter’s route.",
+    "status": "Browser prototype",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/gh-studio/tree/moonrest-autonomous-build",
+    "image": "https://raw.githubusercontent.com/iangavilan31-dot/gh-studio/moonrest-autonomous-build/docs/build/shots/art-final.png",
+    "tags": [
+      "3D exploration",
+      "Web Audio"
+    ],
+    "featured": false,
+    "detail": "Walk the village, kindle a lamp or sit and listen. The scenery is built from primitive meshes and the ambient sound is synthesized in the browser. The source includes local play instructions.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "embervale",
+    "title": "Embervale",
+    "category": "Games",
+    "summary": "Two players follow a torchlit route from Emberhollow to the Pale Beacon.",
+    "status": "Browser prototype",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/gh-studio/tree/coop-dark-fantasy-game",
+    "image": "",
+    "tags": [
+      "Co-op",
+      "Action RPG"
+    ],
+    "featured": false,
+    "detail": "A top-down co-op action RPG with a village hub, forest road, watchtower and castle. The project’s game.html is the browser entry point.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "bonus-army",
+    "title": "The Bonus Army",
+    "category": "Creative",
+    "summary": "A documentary short about the Bonus Army told through animated headlines, photographs and cutouts.",
+    "status": "Short film",
+    "url": "https://raw.githubusercontent.com/iangavilan31-dot/gh-studio/bonus-army-youtube-short/bonus-army-short/deliverables/bonus-army-short-1920x1080.mp4",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/gh-studio/tree/bonus-army-youtube-short/bonus-army-short",
+    "image": "https://raw.githubusercontent.com/iangavilan31-dot/gh-studio/bonus-army-youtube-short/bonus-army-short/public/assets/final/bonus_march.png",
+    "tags": [
+      "Remotion",
+      "Motion graphics"
+    ],
+    "featured": false,
+    "detail": "Twelve scenes are timed to the narration. Newspaper layouts, moving photographs and sound cues carry the story through its final frame.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "sprout",
+    "title": "Sprout",
+    "category": "Games",
+    "summary": "A co-op expansion for Brotato built around what two players can do together.",
+    "status": "In development",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/sprout/tree/master/mod/IanGavilan-Sprout",
+    "image": "",
+    "tags": [
+      "Brotato mod",
+      "Godot"
+    ],
+    "featured": false,
+    "detail": "The Godot mod contains systems for reviving a partner, sharing resources and linking character abilities. The project also includes runtime tests for its co-op rules.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "geeked",
+    "title": "Geeked",
+    "category": "Games",
+    "summary": "A Brotato expansion where each character changes the rules of a survival run.",
+    "status": "Game mod",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/geeked",
+    "image": "https://raw.githubusercontent.com/iangavilan31-dot/geeked/master/art_review/1_characters.png",
+    "tags": [
+      "Brotato mod",
+      "Godot"
+    ],
+    "featured": false,
+    "detail": "One character grows stronger by standing still. Another must keep fighting to stay fed. Signature weapons, items and a new weapon tier sit alongside the base game.",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
   }
 ]
