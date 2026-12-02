@@ -5,10 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5140 --strictPort",
-    "build": "node scripts/build-lab-runtime.mjs && node scripts/build-portfolio.mjs && node scripts/build-static.mjs",
+    "build": "node scripts/build-lab-runtime.mjs && node scripts/build-making-pages.mjs && vite build",
     "preview": "vite preview --port 5140 --strictPort",
-    "check": "node check.mjs",
-    "predev": "node scripts/build-portfolio.mjs"
+    "check": "node check.mjs"
   },
   "devDependencies": {
     "vite": "^7.1.5"
