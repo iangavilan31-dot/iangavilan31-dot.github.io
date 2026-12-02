@@ -23,47 +23,70 @@
     applyMotion();
   });
 
-  const editions = $$('[data-edition]');
-  if (editions.length) {
-    let current = 0;
-    const names = ['Off the Page','Afterlives','Moonbite'];
-    const media = ['Interactive music history','Interactive exhibition','Farming survival game'];
-    function turn(step) {
-      editions[current].hidden = true;
-      current = (current + step + editions.length) % editions.length;
-      const edition = editions[current];
-      edition.hidden = false;
-      edition.classList.add('enter');
-      $('#sleeve-number').textContent = String(current + 1).padStart(2,'0');
-      const name = $('#sleeve-name');
-      name.href = edition.querySelector('a').href;
-      name.textContent = names[current];
-      $('#sleeve-medium').textContent = media[current];
+  const book = $('.notebook');
+  if (book) {
+    const spreads = Array.from(book.querySelectorAll('[data-spread]'));
+    const aliases = { '#work': 'inside-cover', '#about': 'inside-cover', '#music': 'note-viola' };
+    let visible = null;
+
+    function destination(hash) {
+      const id = aliases[hash] || hash.slice(1);
+      return spreads.find(spread => spread.id === id);
     }
-    $$('[data-turn]').forEach(button => button.addEventListener('click', () => turn(Number(button.dataset.turn))));
-    $('.player').addEventListener('keydown', event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      turn(event.key === 'ArrowRight' ? 1 : -1);
-    });
-    let start = null;
-    let suppressClick = false;
-    const stage = $('.sleeve-stage');
-    stage.addEventListener('touchstart', event => {
-      suppressClick = false;
-      start = [event.touches[0].clientX,event.touches[0].clientY];
-    }, {passive:true});
-    stage.addEventListener('touchend', event => {
-      if (!start) return;
-      const changed=event.changedTouches[0], x=changed.clientX-start[0], y=changed.clientY-start[1];
-      start=null;
-      if (Math.abs(x)>45 && Math.abs(x)>Math.abs(y)*1.5) {
-        suppressClick=true;
-        turn(x<0?1:-1);
-        setTimeout(()=>{suppressClick=false;},380);
+    function show(page, focusHeading = false) {
+      if (!page) return;
+      if (visible && visible !== page) {
+        visible.querySelectorAll('video').forEach(video => video.pause());
       }
-    }, {passive:true});
-    stage.addEventListener('click', event => { if (suppressClick) event.preventDefault(); },true);
+      for (const spread of spreads) {
+        spread.hidden = spread !== page;
+        spread.classList.toggle('is-opening', spread === page && visible !== null && visible !== page);
+      }
+      visible = page;
+      if (focusHeading) {
+        page.querySelector('h1, h2').focus({ preventScroll: true });
+        book.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }
+    function followLocation() {
+      const page = destination(location.hash);
+      if (page) show(page);
+      else if (!location.hash) show(spreads[0]);
+    }
+    show(destination(location.hash) || spreads[0]);
+    book.classList.add('book-ready');
+    document.addEventListener('click', event => {
+      const anchor = event.target.closest('a[href]');
+      if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+      const page = destination(url.hash);
+      if (!page) return;
+      event.preventDefault();
+      if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+      show(page, true);
+    });
+    window.addEventListener('popstate', followLocation);
+    window.addEventListener('hashchange', followLocation);
+    book.addEventListener('keydown', event => {
+      if (event.target.closest('input,video,textarea') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const next = spreads[spreads.indexOf(visible) + (event.key === 'ArrowRight' ? 1 : -1)];
+      if (!next) return;
+      event.preventDefault();
+      history.pushState(null, '', '#' + next.id);
+      show(next, true);
+    });
+    const music = $('#viola-excerpt'), cursor = $('.time-cursor');
+    if (music && cursor) {
+      const track = () => {
+        // The recording excerpt starts at 24.8 s. The study covers 25.30–26.55 s.
+        const fraction = (music.currentTime - .5) / 1.25;
+        cursor.hidden = fraction < 0 || fraction > 1 || music.ended;
+        cursor.style.setProperty('--playhead', (Math.max(0, Math.min(1, fraction)) * 100) + '%');
+      };
+      ['timeupdate','seeking','ended'].forEach(name => music.addEventListener(name, track));
+    }
   }
 
   const rows = $$('[data-project]');
@@ -107,21 +130,6 @@
     });
     filter();
   }
-  const listen=$('#listen'), panel=$('#audio-player');
-  if(listen && panel) {
-    listen.hidden=false;
-    listen.addEventListener('click',()=>{
-      if(panel.hidden) {
-        const frame=document.createElement('iframe');
-        frame.src='https://www.youtube-nocookie.com/embed/issbFnuFc2g?autoplay=1';
-        frame.title='Kenji Bunch — Blue Hour Duo';frame.allow='autoplay; encrypted-media; fullscreen';frame.allowFullscreen=true;
-        panel.replaceChildren(frame); panel.hidden=false;
-      } else {panel.replaceChildren();panel.hidden=true;}
-      listen.classList.toggle('playing',!panel.hidden);
-      listen.setAttribute('aria-label',panel.hidden?'Play Blue Hour Duo':'Stop Blue Hour Duo');
-      listen.setAttribute('aria-expanded',String(!panel.hidden));
-    });
-  }
   const copy=$('#copy-email');
   if(copy && navigator.clipboard) {
     copy.hidden=false;
@@ -131,20 +139,25 @@
     });
   }
 
-  const video=$('#game-reel'), chapters=$$('[data-time]');
-  if(video) {
-    for(const button of chapters) button.addEventListener('click',()=>{
-      const seek=()=>{video.currentTime=Math.min(Number(button.dataset.time),Math.max(0,video.duration-.05));};
-      if(video.readyState>=1) seek(); else video.addEventListener('loadedmetadata',seek,{once:true});
-      video.play().catch(()=>{});
+  function setupReel(video, chapters, timeKey) {
+    if (!video) return;
+    for (const button of chapters) button.addEventListener('click', () => {
+      const seek = () => { video.currentTime = Math.min(Number(button.dataset[timeKey]), Math.max(0, video.duration - .05)); };
+      if (video.readyState >= 1) seek(); else video.addEventListener('loadedmetadata', seek, {once:true});
+      video.play().catch(() => {});
     });
     function updateChapter() {
-      const current=chapters.filter(b=>Number(b.dataset.time)<=video.currentTime).at(-1);
-      chapters.forEach(b=>b.setAttribute('aria-current',String(current===b)));
+      const current = chapters.filter(button => Number(button.dataset[timeKey]) <= video.currentTime).at(-1);
+      chapters.forEach(button => button.setAttribute('aria-current', String(current === button)));
     }
-    video.addEventListener('timeupdate',updateChapter);updateChapter();
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
+    video.addEventListener('timeupdate', updateChapter);
+    updateChapter();
   }
+  setupReel($('#game-reel'), $$('[data-time]'), 'time');
+  setupReel($('#notebook-moon-reel'), $$('[data-moon-time]'), 'moonTime');
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) $$('video').forEach(video => video.pause());
+  });
   $$('.comparison-range').forEach(range=>{
     const update=()=>{range.parentElement.style.setProperty('--position',range.value+'%');range.setAttribute('aria-valuetext',range.value+' percent earlier version');};
     range.addEventListener('input',update);update();

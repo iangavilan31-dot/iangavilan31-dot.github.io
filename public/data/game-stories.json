@@ -1,8 +1,8 @@
 {
   "moonbite": {
-    "question": "Could a whole little moon feel like a garden you want to come back to?",
-    "approach": "Moonbite pairs a real Three.js spherical world with illustrated characters and crops. The simulation is separated from rendering, input and audio, so planting, watering, manual combat and saved gardens can share the same rules.",
-    "practice": "The project develops spherical movement, state persistence and readable action animation. It also brings together sprite integration, procedural scenery and original Web Audio sound.",
+    "question": "What happens to “up” when you walk right over the pole?",
+    "approach": "The gardener, soil and crops all follow the curvature of a small moon. Planting still has to hit the ground directly beneath the gardener, wherever the moon happens to be underfoot.",
+    "practice": "I kept the garden simulation separate from drawing, input and sound. The same moisture value decides how much water a bed can take and how dark the soil should look.",
     "skills": [
       "Three.js",
       "Spherical movement",
@@ -12,29 +12,29 @@
     ],
     "steps": [
       {
-        "title": "Make the surface behave like a world",
-        "body": "Movement follows the moon’s curvature and transports the control frame around it. Characters, soil, plants and attack warnings stay rooted to that same surface, including the poles and far side."
+        "title": "Walk over the pole",
+        "body": "The control frame follows the gardener around the curve. Soil, plants and attack warnings use that same frame, including on the far side."
       },
       {
-        "title": "Build a small care loop",
-        "body": "A planted bed stores its moisture and growth. Watering chooses a real nearby crop, shows its moisture ring and spends only the water the plant needs; dry soil visibly darkens when it becomes wet."
+        "title": "Water one bed",
+        "body": "A pour finds a nearby crop and fills only the moisture it needs. A ring marks that bed and the wet soil turns darker."
       },
       {
-        "title": "Give actions a clear moment of contact",
-        "body": "Machete cuts have wind-up, one directional hit and recovery. Walking follows actual travel, while planting settles into the soil and watering uses a timed pour, keeping feedback connected to the action."
+        "title": "Time the contact",
+        "body": "A machete cut winds up, hits once in the direction of the swing and recovers. Planting and pouring have their own contact frames."
       },
       {
-        "title": "Protect the place between visits",
-        "body": "Home and survival journeys have independent checkpoints. Plants, resources, positions and mining scars survive a return home, and older save formats are migrated instead of silently discarding the garden."
+        "title": "Come back to the same garden",
+        "body": "Home and survival trips have separate checkpoints. Returning restores plants, supplies, positions and even the scars left by mining. Older saves are migrated."
       }
     ],
-    "reflection": "The useful detail is often the smallest one: soil color, a grounded foot or a correctly timed cut tells the player what the rules are doing. Keeping those signals tied to the simulation makes the garden easier to understand.",
-    "scope": "Moonbite is a private farming-survival prototype. The public reel follows the gardener around the moon, from the first planting bed to the far side."
+    "reflection": "The soil changing color is a small check on the whole system. If it changes before the pour lands, the watering feels wrong even when the numbers are right.",
+    "scope": "The prototype is private. The public reel shows planting and watering on the moon."
   },
   "pocket-gods": {
-    "question": "How can a suit make flying between tiny planets feel playful, powerful and easy to read?",
-    "approach": "Pocket Gods is a native Godot flight prototype with three small planets and the Stillwater Rift. Procedural suit, planet and creature geometry supports a solo expedition, plasma and beam tools, upgrades and host/join co-op.",
-    "practice": "The work develops 3D movement, procedural modeling and the relationship between combat controls and camera readability. Packaging the game also exercises native export, input settings and network-session design.",
+    "question": "How do you land on a small planet after flying to it at full boost?",
+    "approach": "Three planets and the Stillwater Rift share a little solar system. The suit has distinct controls for boost, brake, rise and descent, plus a plasma shot and a sustained beam.",
+    "practice": "I worked on the flight controls and follow camera together. The astronaut, suit and planets use procedural geometry, so I could test their scale against each other.",
     "skills": [
       "Godot",
       "3D flight controls",
@@ -44,29 +44,29 @@
     ],
     "steps": [
       {
-        "title": "Define a readable flight vocabulary",
-        "body": "Movement separates rising, descending, boosting and braking. Mouse aim controls the direction of play, while flight bindings can be changed in the suit settings."
+        "title": "Give the suit a brake",
+        "body": "Mouse aim sets direction. Rise, descend, boost and brake have separate bindings, which can be changed in the suit settings."
       },
       {
-        "title": "Build worlds around the suit",
-        "body": "The three planets and Stillwater Rift provide places to travel, fight and interact. Planet surfaces, plants, creatures and suit geometry are created for the project rather than assembled from a downloaded character pack."
+        "title": "Set the distances between worlds",
+        "body": "The three planets give the suit places to depart from and land on. Geometry for the suit, creatures, plants and planet surfaces comes from the project."
       },
       {
-        "title": "Connect weapons and progression",
-        "body": "Plasma fire and a sustained beam give the suit two different combat actions. The upgrade screen and interaction control keep the expedition’s progression close to the movement loop."
+        "title": "Fit weapons to the flight controls",
+        "body": "A plasma shot needs a moment of aim. The beam needs the player to hold that aim while flying. An upgrade screen sits alongside the expedition controls."
       },
       {
-        "title": "Package a playable expedition",
-        "body": "The Windows export runs without a Godot installation. Two-player host/join uses a reachable UDP host; LAN and Internet sessions have different network requirements."
+        "title": "Export the expedition",
+        "body": "The Windows build runs without a Godot installation. Two-player sessions use host/join and need a reachable UDP host."
       }
     ],
-    "reflection": "Flight needs more than speed: a dependable brake, clear vertical controls and distinct weapon behavior give movement a shape. A portfolio sequence should show that control loop before the scenery.",
-    "scope": "Playable Windows prototype; visual development, physical-controller testing and public-Internet co-op testing remain in progress."
+    "reflection": "Boost looks fast in a still of the suit, but the brake is easiest to see in motion. Watch the turn toward Prismwild and the speed readout in the reel.",
+    "scope": "Playable Windows prototype. Visual development, physical-controller testing and public-internet co-op testing are still in progress."
   },
   "cloudline-chaos": {
-    "question": "Can a risky wingsuit descent become a shared rescue story?",
-    "approach": "Cloudline Chaos is a Godot wingsuit-extraction prototype with a bot crew and midair rescue mechanics. Its focus is the relationship between flight, danger and getting the crew out.",
-    "practice": "The prototype explores 3D movement, spatial readability and the design of cooperative rescue situations. Those are the most useful skills to foreground while the project is still a focused development slice.",
+    "question": "Can you reach a falling crewmate and still make your own landing?",
+    "approach": "The wingsuit descent includes a bot crew. A midair rescue places another moving target between the player and extraction.",
+    "practice": "The flight problem is spatial. Both the crewmate’s position and the remaining altitude have to be readable during the descent.",
     "skills": [
       "Godot",
       "Flight prototyping",
@@ -75,25 +75,25 @@
     ],
     "steps": [
       {
-        "title": "Start with the flight situation",
-        "body": "The wingsuit gives traversal a clear identity: forward motion, altitude and a landing opportunity are part of the same problem."
+        "title": "Leave the plane",
+        "body": "The prototype image shows the departure plane. Forward travel, altitude and the landing opportunity are all part of the same descent."
       },
       {
-        "title": "Put the crew inside that problem",
-        "body": "A bot crew and midair rescue mechanics connect movement to another character’s situation, making extraction more than reaching a destination alone."
+        "title": "Reach the crew",
+        "body": "The midair rescue asks the player to reach a bot crewmate while still flying."
       },
       {
-        "title": "Give the descent a destination",
-        "body": "Extraction ties the flight and rescue ideas together. The plane in the current prototype image establishes a point of departure, while the wingsuit and rescue premise give that departure a purpose."
+        "title": "Extract",
+        "body": "The destination gives the player a reason to keep track of the crew after leaving the plane."
       }
     ],
-    "reflection": "The strongest design question is whether a player can read a rescue opportunity while still controlling their own flight. Keeping the crew’s situation visible is central to the idea.",
-    "scope": "PC-made wingsuit extraction prototype. The current portfolio shows a gameplay still; a public playable build is not linked."
+    "reflection": "The open question is how to show a rescue opportunity without taking the player’s eyes off the landing.",
+    "scope": "Native wingsuit prototype. The public material is a gameplay still."
   },
   "slime-rangers": {
-    "question": "What if an alien expedition felt like a cartoon toy box, with every tool giving a different way to explore?",
-    "approach": "Slime Rangers is a native Godot exploration prototype built around a blaster, vacuum and scanner. Co-op extraction and a return ship connect the expedition’s tools to a clear way home.",
-    "practice": "The work explores tool design, 3D world readability and how several interactions can fit one expedition loop. The cartoon presentation also makes consistent silhouettes and visual feedback part of the design problem.",
+    "question": "What does the player have to protect while the slimes close in?",
+    "approach": "In the recorded encounter, slimes approach a coolant rig at a desert outpost. The blaster, objective display and incoming slimes share the first-person view.",
+    "practice": "I used the coolant rig to give the blaster a task in the scene. The wider expedition also includes a vacuum, scanner, co-op extraction and a return ship.",
     "skills": [
       "Godot",
       "Exploration systems",
@@ -103,25 +103,25 @@
     ],
     "steps": [
       {
-        "title": "Give the expedition different verbs",
-        "body": "The blaster, vacuum and scanner create a broader interaction vocabulary than a single weapon. Each tool is part of how the player reads and acts on the alien world."
+        "title": "Equip the expedition",
+        "body": "The blaster, vacuum and scanner are separate tools. The recorded outpost fight starts with the blaster equipped."
       },
       {
-        "title": "Stage the encounter around something to protect",
-        "body": "The recorded outpost encounter brings incoming slimes toward a coolant rig. The first-person blaster, hit feedback and objective HUD keep the threat and the task in the same view."
+        "title": "Defend the coolant rig",
+        "body": "The player turns from the approaching slimes toward the circular rig. The ship is visible nearby, and hits register on screen."
       },
       {
-        "title": "Let the outing change the next action",
-        "body": "The field-tech menu offers three upgrades, including Decoy Bloom. The recorded sequence returns from that choice to the outpost, connecting progression to the active encounter. Co-op extraction and the ship form the wider expedition premise."
+        "title": "Choose a field upgrade",
+        "body": "The field-tech menu offers three cards. The reel shows Decoy Bloom being selected before play returns to the outpost."
       }
     ],
-    "reflection": "A tool is easier to understand when the objective gives it a purpose. In this slice, the coolant rig anchors the encounter and the field-tech choice gives a reason to reconsider the next action.",
-    "scope": "Native exploration prototype; a public release is not currently linked."
+    "reflection": "The view back toward the rig matters as much as the shots. It shows where the slimes are headed and what is at stake.",
+    "scope": "Native exploration prototype. The outpost fight is available as a reel."
   },
   "impossible-lab": {
-    "question": "Could four worlds with different rules become one connected experiment?",
-    "approach": "Impossible Lab combines a first-person Three.js world with a React interface, a field journal and local saves. Four rooms introduce different creatures and instruments, then ask the player to carry discoveries into physical hybrid experiments.",
-    "practice": "The project develops procedural 3D modeling, articulated animation and the design of systems that explain themselves through play. A later art pass explores geometry, material roughness and lighting, while keeping the journal, collisions and saved puzzle progression connected.",
+    "question": "Can an observation from one room help solve an experiment in another?",
+    "approach": "Four rooms each give the player an instrument and a specimen. The journal carries observations between them, and the reactor accepts the results of three hybrid experiments.",
+    "practice": "The creatures are built from articulated parts. I tested the joints against their hazard timings, then compared lighting passes from the same atrium viewpoint.",
     "skills": [
       "Three.js",
       "React",
@@ -133,33 +133,33 @@
     ],
     "steps": [
       {
-        "title": "Give each room one rule to learn",
-        "body": "The rooms turn channels, tune a swimming colony, divide a conserved water supply and test a moving relay. Each instrument makes its state visible instead of relying on a long instruction screen."
+        "title": "Make four instruments",
+        "body": "Rotate print channels, tune a swimming colony, divide six drops between three gardens and cross a moving relay. Each instrument shows what changed in the room."
       },
       {
-        "title": "Build creatures that communicate",
-        "body": "Creatures use original procedural geometry and articulated rigs. Their poses, hazards and actions share a clock, so anticipation and response belong to the same readable sequence."
+        "title": "Put the warning on the creature",
+        "body": "A specimen’s pose, hazard and action use one clock. When the body starts to move, the gameplay warning moves with it."
       },
       {
-        "title": "Let materials explain the form",
-        "body": "A presentation layer rounds structural edges, adds fine mounting details and gives metals brushed roughness. Glass keeps a clear highlight, clay keeps its soft texture, and a warm key with a cooler rim separates each specimen from the room. Static details are merged by material to limit extra draw calls."
+        "title": "Light the specimen",
+        "body": "I rounded the edges of the structures and gave glass, metal and clay different surface responses. A warm main light and cool rim separate the specimens from their rooms. Static pieces sharing a material are merged."
       },
       {
-        "title": "Connect discoveries across rooms",
-        "body": "The field campaign adds transfer plates, linked colonies, water gardens and a six-seal relay. Three physical hybrid proofs turn the collected discoveries into things the player can test in the world."
+        "title": "Test a hybrid",
+        "body": "Three transfer plates, three linked colonies, three gardens and a six-seal relay feed the field campaign. Three hybrid experiments use discoveries carried across rooms."
       },
       {
-        "title": "Keep a complete journey",
-        "body": "The journal records observations, local saves preserve progress and the reactor provides an ending. Earlier saves keep their prior ending while new games use the expanded field campaign."
+        "title": "Keep the route through the reactor",
+        "body": "The journal and local save preserve the experiment between visits. An older save keeps its earlier ending. A new game follows the expanded field campaign."
       }
     ],
-    "reflection": "The same shape can feel very different under a broad fill or a directional light. Comparing the atrium from the same viewpoint made it easier to judge edge softness, metal response and separation without changing the game’s rules.",
-    "scope": "Playable browser experiment with four worlds, a field campaign and an ending."
+    "reflection": "The reactor rings move between the two comparison captures. The useful reference is the fixed machinery around them, where you can see the change in edges, highlights and shadows.",
+    "scope": "Playable browser game with four rooms, a field campaign and an ending."
   },
   "sable-seas": {
-    "question": "How much of a pirate adventure can come from a crew operating one shared ship?",
-    "approach": "Sable Seas is a first-person Three.js pirate sandbox with nine islands, wind-dependent sailing, cannon combat and browser co-op. Rendering, simulation, data, audio and networking are separate modules, with a host simulating shared world state.",
-    "practice": "The project develops procedural water, multiplayer state design and the integration of animated 3D assets. It also exercises research, asset adaptation and turning a collection of mechanics into a complete voyage.",
+    "question": "Who works the sails when another player is already at the wheel?",
+    "approach": "One host simulates the crew’s shared ship. Sailing depends on wind, rudder position and acceleration. The wheel, capstan and cannons each have room for an operator.",
+    "practice": "I separated ship simulation from rendering and networking. Guests see smoothed remote movement, while the host settles who occupies a station.",
     "skills": [
       "Three.js",
       "Ocean shaders",
@@ -169,25 +169,25 @@
     ],
     "steps": [
       {
-        "title": "Make the ship a set of shared jobs",
-        "body": "The wheel, capstan, sails and cannons are usable stations with occupancy rules. Wind, rudder position and gradual acceleration connect those jobs to actual sailing."
+        "title": "Take a station",
+        "body": "Work the wheel, capstan, sails or cannons. A second player cannot occupy an already occupied station."
       },
       {
-        "title": "Connect the sea to a voyage",
-        "body": "Treasure charts lead to island digs; chests can be carried, stowed and sold back at the harbor. Damage creates hull holes, rising water and repairs, giving the return journey its own decisions."
+        "title": "Bring the cargo home",
+        "body": "Follow a treasure chart, dig on an island and carry the chest aboard. Hull damage lets water in and creates another job on the return voyage."
       },
       {
-        "title": "Keep one world for the crew",
-        "body": "Room codes and host-simulated shared state coordinate stations, actions and voyage votes. Guest interpolation smooths remote movement, while host-loss handling explains when the session has ended."
+        "title": "Keep the crew on one ship",
+        "body": "Players join with a room code. The host shares station changes, actions and voyage votes. Losing the host ends the session."
       }
     ],
-    "reflection": "Shared stations make cooperation concrete. The useful constraint is that a voyage must still make sense from lowering the sail to selling the recovered cargo.",
-    "scope": "Playable early browser build with invited-crew co-op; sustained separate-network testing and broader production work remain."
+    "reflection": "Selling the chest at the harbor made a useful end-to-end test. A crew had to sail out, use the chart, carry the chest back and keep the ship afloat.",
+    "scope": "Early browser build for solo play or invited crews. Sustained testing across separate networks remains open."
   },
   "ink-out": {
-    "question": "Could taking color back from a city become a short interactive heist?",
-    "approach": "INK/OUT builds a procedural Three.js rooftop district around a living-ink character and a sequence of color-taking missions. Camera choreography, moving geometry and a print-style shader turn each action into a brief visual scene.",
-    "practice": "The work develops procedural scene construction, shader design and interactive camera direction. It also explores how movement, sound and color changes can communicate progress without a dense interface.",
+    "question": "What should happen to a city when a drop of ink steals its first color?",
+    "approach": "A living drop of ink moves through a rooftop district to recover red, yellow and blue. The camera follows each theft, and part of the city changes color before control returns.",
+    "practice": "I kept recolorable facades separate when merging the static geometry. That let one mission change a building without forcing the entire district to change.",
     "skills": [
       "Three.js",
       "Procedural environments",
@@ -197,25 +197,25 @@
     ],
     "steps": [
       {
-        "title": "Construct the district",
-        "body": "Buildings, roof machinery, bridges, signs and an elevated train create the city from geometry. Static geometry is merged by material while recolorable facades remain independent."
+        "title": "Build a district to orbit",
+        "body": "Buildings, bridges, roof machinery, signs and an elevated train are made from geometry. Static pieces sharing a material are merged."
       },
       {
-        "title": "Animate the ink and the mission",
-        "body": "A deforming nucleus and tapered brushstroke ribbons give the ink its own motion. Mission actions move the character and camera together, apply a visible city change and return control to the orbit view."
+        "title": "Send the ink to the vault",
+        "body": "A deforming core and tapering ribbons give the ink its shape. The character and camera approach the target together, then return to the orbit view."
       },
       {
-        "title": "Make the whole frame feel printed",
-        "body": "A post-processing pass adds restrained grain, edge darkening and halftone shadows. Color collection builds toward a final repainting of the district."
+        "title": "Print the frame",
+        "body": "The final rendering pass adds grain, darkened edges and halftone shadows. Recovered colors build toward a full repaint of the district."
       }
     ],
-    "reflection": "The clearest version gives one visual change to each action. Keeping the camera’s approach, contact and return in one sequence makes the heist readable as an interaction.",
-    "scope": "Playable browser study in procedural city design and interactive visual storytelling."
+    "reflection": "The camera’s return is part of the interaction. Looking at the district from the earlier angle makes it possible to spot the facade that just changed.",
+    "scope": "Playable 3D comic in the browser."
   },
   "mirefall": {
-    "question": "How can a huge boss’s scale become a mechanic instead of only a camera effect?",
-    "approach": "Mirefall is a third-person Three.js action encounter in a flooded swamp. Procedural meshes, textures, sound and music support a three-phase moth-deity fight with readable warnings, a poise break and phase checkpoints.",
-    "practice": "The project develops boss-state design, procedural rendering and combat camera work. Performance tiers and shape-and-sound telegraphs add practical experience with scalability and accessibility.",
+    "question": "How do you fight a moth when its head is too high to reach?",
+    "approach": "The first target is the moth’s legs. Breaking its poise drops the head into striking range for a short window. The same swamp arena lasts through all three phases.",
+    "practice": "I used shapes on the ground and distinct sounds as attack warnings. They give the fight cues the player can read even when color is hard to distinguish.",
     "skills": [
       "Three.js",
       "Boss encounter design",
@@ -225,25 +225,25 @@
     ],
     "steps": [
       {
-        "title": "Turn size into a vulnerability rule",
-        "body": "The deity’s head is out of reach during normal play. Attacking its legs breaks poise and brings the head down for a stronger damage window."
+        "title": "Bring the head down",
+        "body": "Attacks to the legs break poise. The head becomes reachable long enough for a stronger hit."
       },
       {
-        "title": "Build anticipation into every attack",
-        "body": "Ground shapes, eye cues and distinct sounds signal attacks before impact. Recovery windows give the player an understandable chance to respond and punish."
+        "title": "Warn before the strike",
+        "body": "Ground shapes, eye cues and sounds precede impact. The recovery window gives the player time to counterattack."
       },
       {
-        "title": "Escalate the same arena",
-        "body": "Later phases add diving attacks, enemies and an arena-wide strike that uses raised pillars as cover. Phase checkpoints preserve progress, while quality presets adjust expensive rendering features."
+        "title": "Change the purpose of the pillars",
+        "body": "Later phases add dives, enemies and an arena-wide strike. Raised pillars become cover. Checkpoints preserve phase progress, and quality presets adjust the rendering cost."
       }
     ],
-    "reflection": "The boss becomes easier to understand when its scale controls where and when it can be hurt. Shape and sound carry the warning alongside color.",
-    "scope": "Playable desktop-browser action prototype with a complete three-phase encounter."
+    "reflection": "The boss’s size sets the order of the fight. Aiming at the head makes sense only after the player has brought it down.",
+    "scope": "Playable three-phase encounter for desktop browsers."
   },
   "nox": {
-    "question": "How much impact can come from a small arena and a few carefully timed actions?",
-    "approach": "NOX is a single-file Canvas arena game built around dashing, melee strikes and energy-powered bolts. Procedural drawing, particles, camera feedback and Web Audio synthesis give those actions a shared visual and sound identity.",
-    "practice": "The project develops action timing, input handling and lightweight 2D rendering. It is a focused exercise in making a compact move set feel distinct through anticipation, impact and recovery.",
+    "question": "How different can a dash, a swing and a bolt feel in one small arena?",
+    "approach": "NOX fits into a single browser file. Canvas draws the arena and its particles, and Web Audio supplies the sound for hits and movement.",
+    "practice": "I gave the dash a duration, the swing a wind-up and active frames, and the bolt an energy cost. Those timings can change independently.",
     "skills": [
       "Canvas 2D",
       "JavaScript",
@@ -253,25 +253,25 @@
     ],
     "steps": [
       {
-        "title": "Separate the actions in time",
-        "body": "Dash speed and duration, melee wind-up and active frames, bolt cost and cooldowns are explicit configuration values. Their differences create the arena’s basic rhythm."
+        "title": "Separate the moves",
+        "body": "A dash changes position quickly. A melee swing has to reach its active frames. A bolt spends energy and has a cooldown."
       },
       {
-        "title": "Make a hit feel like an event",
-        "body": "Impact sound, glowing particles, rings and camera trauma respond to the action. The camera follows with easing and a slight lead toward the player’s aim."
+        "title": "Tie effects to contact",
+        "body": "Sound, rings, glowing particles and camera shake respond to impact. The camera also leads slightly in the direction of aim."
       },
       {
-        "title": "Keep the loop compact",
-        "body": "Movement, enemy spawning, energy rewards and the play/pause states live in a small browser build. The restricted scope keeps attention on the moment-to-moment fight."
+        "title": "Close the loop",
+        "body": "Enemy spawning and energy rewards feed the next attack. Play and pause states share the same small browser build."
       }
     ],
-    "reflection": "A short pause, a clear flash and a distinct sound can make the same amount of damage feel very different. Consistent timing matters more than adding more effects.",
-    "scope": "Playable browser arena study."
+    "reflection": "A brief pause on contact changes how heavy a hit feels even when the damage value stays the same.",
+    "scope": "Playable Canvas arena game."
   },
   "lumen": {
-    "question": "Can the last small light stay readable while the darkness around it grows?",
-    "approach": "Lumen is a Canvas survival game with a luminous player, growing enemy pressure and collectible embers. Experience leads to upgrade choices, while a procedural audio layer and a restrained light palette support the survival loop.",
-    "practice": "The project develops 2D game-loop design, progression choices and visual hierarchy under pressure. It also uses browser storage for a best-run record and explicit menu, pause, level-up and defeat states.",
+    "question": "How do you keep one small light visible as a swarm fills the screen?",
+    "approach": "The player, the shades and the embers occupy different ranges of brightness. An ember feeds experience, and a level-up stops the action while the player picks an upgrade.",
+    "practice": "I had to keep pickups visible as enemy pressure increased. I also separated menu, play, pause, upgrade and defeat so the swarm cannot keep moving behind a choice.",
     "skills": [
       "Canvas 2D",
       "JavaScript",
@@ -281,25 +281,25 @@
     ],
     "steps": [
       {
-        "title": "Build the light-and-swarm contrast",
-        "body": "The player and ember pickups stand apart from the shades. Enemy spawning increases pressure while the drawing system keeps the player’s position visible."
+        "title": "Separate the lights",
+        "body": "The player and collectible embers stand out against the shades. Spawning increases the crowd around them over time."
       },
       {
-        "title": "Make survival change the next decision",
-        "body": "Embers feed experience and open upgrade choices. The world freezes during level-up so a player can read and choose without losing the run in the background."
+        "title": "Stop for an upgrade",
+        "body": "Gather enough embers and the world freezes. Choose the next upgrade before the swarm resumes."
       },
       {
-        "title": "Complete the restart loop",
-        "body": "Menu, playing, pause, level-up and defeat have explicit states. A best score is stored between visits, giving the short run a persistent target."
+        "title": "Remember the best run",
+        "body": "Defeat ends the run. Browser storage keeps the best score for the next visit."
       }
     ],
-    "reflection": "A survival game can get visually busy quickly. Holding the player, danger and reward in separate value ranges keeps the important decisions visible.",
+    "reflection": "The darker shapes need to read as a threat while the bright pickups still look worth reaching. Their relative brightness does much of that work.",
     "scope": "Playable browser survival prototype."
   },
   "croakdown-native": {
-    "question": "Can two little frog fighters make a shared arena feel weighty and cooperative?",
-    "approach": "CRACKDOWN rebuilds the earlier frog-combat idea as an isometric Godot arena. Five waves combine directional sword sweeps, tongue setups, independent local players, upgrades, revival and a final champion.",
-    "practice": "The work develops local input separation, combat progression and rigged 2D animation. Painterly source views are deformed with a textured mesh, while attached equipment and planted foot motion give the frogs a more physical presence.",
+    "question": "How do two frogs keep their footing while swinging swords in the same pond?",
+    "approach": "CRACKDOWN is the Godot rebuild of an earlier browser study. Two local players fight five waves in an isometric arena, using tongue setups, sword sweeps and partner revives.",
+    "practice": "I rigged eight painted views with deforming meshes. The feet stay planted while the torso leans and the equipment moves separately.",
     "skills": [
       "Godot",
       "Local co-op",
@@ -309,25 +309,25 @@
     ],
     "steps": [
       {
-        "title": "Keep the arena open for the fight",
-        "body": "Placed ruins, reeds, water, reflections and foreground sorting create depth without filling the middle with obstacles. There is no single static background image."
+        "title": "Keep the middle clear",
+        "body": "Ruins, reeds, reflections and foreground objects give the pond depth. The middle is open for the fight."
       },
       {
-        "title": "Give each frog its own action",
-        "body": "Independent movement and attack controls support two local players. Directional sword sweeps, tongue setups and a downed-partner revive connect their actions."
+        "title": "Give each frog its own controls",
+        "body": "Each player moves and attacks independently. If a frog goes down, its partner can move close and fill the revive meter."
       },
       {
-        "title": "Rig the artwork and finish the run",
-        "body": "Eight painterly source views drive deforming meshes with planted feet, torso lean and separate equipment. Five waves and upgrade choices lead to a final champion."
+        "title": "Carry the frogs through five waves",
+        "body": "The mesh rig bends each source view when the frog moves. Five waves and their upgrade choices lead to a final champion."
       }
     ],
-    "reflection": "The rebuild makes animation and shared input part of the core design. A fighter needs to appear planted before its weapon can feel heavy.",
-    "scope": "Playable native arena prototype; authored enemy and attack animation still needs polish."
+    "reflection": "Look at the feet during a sword sweep. Keeping them in contact with the ground gives the swing a fixed point to turn around.",
+    "scope": "Native arena prototype. Enemy and attack animations still need work."
   },
   "croakdown": {
-    "question": "What happens when the player is both a frog fighter and the defender shaping the arena?",
-    "approach": "The earlier Croakdown browser study combines shared-screen frog combat with living swamp towers. TypeScript modules separate simulation, input, rendering and a feel layer driven by combat events.",
-    "practice": "The project develops event-based combat architecture, local co-op and procedural character rendering. It also explores how knockback and partner interactions can create decisions beyond dealing damage.",
+    "question": "Can the second frog finish a hit the first frog started?",
+    "approach": "The browser study pairs shared-screen frog combat with living swamp towers. Damage, knockback and spawning run in the simulation. Rendering reacts to its combat events.",
+    "practice": "I used one hit event to drive sound, shake and animation. The combat rules can change without having to rewrite each effect.",
     "skills": [
       "TypeScript",
       "Canvas rendering",
@@ -337,25 +337,25 @@
     ],
     "steps": [
       {
-        "title": "Separate rules from their presentation",
-        "body": "The simulation owns damage, knockback, enemy state and spawning. Rendering and the feel layer consume the results, so a landed hit can drive coordinated feedback."
+        "title": "Record the hit once",
+        "body": "The simulation resolves health, armor and knockback before the visual effects respond."
       },
       {
-        "title": "Make hits interact with the partner",
-        "body": "Launched enemies can be met by the other frog’s swing for a volley spike. Hitstop, launch thresholds and enemy armor rules give different attacks different consequences."
+        "title": "Pass an enemy between players",
+        "body": "One frog launches an enemy. The other can catch it with a swing for a volley spike. Hitstop and launch thresholds control when the exchange works."
       },
       {
-        "title": "Keep the prototype’s history visible",
-        "body": "The browser study remains a separate stage from the later native arena rebuild. Its role is to show the earlier combat and co-op direction, without presenting it as a current public release."
+        "title": "Compare it with the rebuild",
+        "body": "This version uses TypeScript and Canvas. The later Godot version moves the frogs into an isometric arena with a five-wave run."
       }
     ],
-    "reflection": "A single authoritative hit event is a useful boundary: the simulation can stay consistent while sound, shake and animation all respond to the same impact.",
-    "scope": "Earlier browser prototype; a public playable build is not currently linked."
+    "reflection": "The volley is a useful timing test. If knockback and the visible hit disagree, the second player can swing at the right-looking moment and still miss.",
+    "scope": "Earlier browser prototype. The source is available."
   },
   "rift-warden": {
-    "question": "Can an arena’s weapons and wave choices make each run develop its own character?",
-    "approach": "Rift Warden is a Phaser and TypeScript arena roguelite with enemy waves, weapons, upgrades and persistent progression. Its browser build combines generated environment and character art, animated sprite states and procedural audio.",
-    "practice": "The project develops scene-based game architecture, upgrade data and sprite integration. Keeping combat readable across waves also exercises enemy-state design and the coordination of art, effects and interface.",
+    "question": "What should a failed arena run leave behind?",
+    "approach": "The player enters through an armory and fights waves with a chosen weapon. Mastery, discoveries and rift depth are recorded between attempts.",
+    "practice": "I worked with separate sprite strips for walking, attacking, taking a hit and dying. A crowded wave is a better place to check their timing than an isolated sprite preview.",
     "skills": [
       "Phaser",
       "TypeScript",
@@ -365,25 +365,25 @@
     ],
     "steps": [
       {
-        "title": "Build a run from scenes and data",
-        "body": "An armory and arena connect weapon identity to the playable run. Weapons such as the Ashblade define roles, tags and combat behavior rather than existing only as artwork."
+        "title": "Choose a weapon",
+        "body": "The Ashblade has its own tags and combat behavior in the weapon data. The armory brings that choice into the next arena."
       },
       {
-        "title": "Give enemies and players explicit states",
-        "body": "The shipped art includes idle, walk, attack, hurt and death sprite strips. Keeping those states distinct helps the player read a crowded arena."
+        "title": "Read the attack",
+        "body": "Player and enemy art has idle, walk, attack, hurt and death states. The strips change as the combat state changes."
       },
       {
-        "title": "Carry selected progress between runs",
-        "body": "The save data stores progression such as mastery, discoveries and rift depth. Upgrade choices and enemy waves give each new attempt room to develop differently."
+        "title": "Save part of the run",
+        "body": "Wave choices apply to the active attempt. The save data retains mastery, discoveries and rift depth for later runs."
       }
     ],
-    "reflection": "Animation and combat rules need to be reviewed together. A polished still image cannot replace an attack that clearly announces when it begins and when it connects.",
+    "reflection": "The kill-streak number in the reel gives a reference for the action underneath it. Watch how far the character has moved around the rim by the time the next hit lands.",
     "scope": "Playable browser arena prototype."
   },
   "somnium": {
-    "question": "Can a quiet two-player journey use the same gesture for resting, helping and moving forward?",
-    "approach": "Somnium is a painted Canvas and TypeScript journey through five chapters and an epilogue. Procedurally baked scene layers, articulated knights and a shared camera connect exploration, encounters and campfire transitions.",
-    "practice": "The project develops layered environment painting, procedural character animation and contextual camera design. It also connects co-op input, combat timing and chapter persistence through a small set of shared rituals.",
+    "question": "What if sitting at a campfire could also let a second player join?",
+    "approach": "Two knights share a painted world across five chapters and an epilogue. The campfire is where the journey saves, changes chapter and admits a second player.",
+    "practice": "I gave each scene its own bounds, light and entry point. Painted layers are prepared on first entry and cached for the rest of the visit.",
     "skills": [
       "Canvas 2D",
       "TypeScript",
@@ -393,25 +393,25 @@
     ],
     "steps": [
       {
-        "title": "Author the journey as connected scenes",
-        "body": "Each chapter defines its own bounds, color wash, light, entry position and transition. Layers bake on first entry and remain cached instead of repeating that work every frame."
+        "title": "Set the scene",
+        "body": "A chapter defines the color wash, bounds and transition. Its cached layers sit behind the articulated knights."
       },
       {
-        "title": "Make the knights share the frame",
-        "body": "Drop-in local co-op uses a camera that fits both characters. Movement and combat operate across a shallow depth band, so circling and spacing can matter inside the painted world."
+        "title": "Fit two knights into the frame",
+        "body": "The camera adjusts to both local players. A shallow band of depth gives them space to circle during an encounter."
       },
       {
-        "title": "Use rest as a transition",
-        "body": "The campfire ritual connects chapter changes, saving and a second player’s arrival. Rest, revival and quieting share a related visual vocabulary."
+        "title": "Rest before the next chapter",
+        "body": "The campfire joins resting, saving and chapter changes. It also gives the second player a place to enter."
       }
     ],
-    "reflection": "Reusing a gesture can give separate systems a common feeling. The campfire is useful because it does narrative, progression and co-op work in the same place.",
-    "scope": "Earlier browser journey prototype; the portfolio links its source rather than a public build."
+    "reflection": "The campfire works as a control you can recognize in the landscape. It is the same place to look when you need to pause, save or bring someone along.",
+    "scope": "Earlier browser journey. The source is available."
   },
   "black-pilgrim": {
-    "question": "Can a road, a distant castle and a huge moon make walking feel like a journey?",
-    "approach": "Black Pilgrim is a Godot world-design prototype with procedural terrain, atmosphere and knight movement. Lighting, fog, a following camera and distance-driven joint animation support a lone traveler on ancient roads.",
-    "practice": "The project develops environmental composition, procedural locomotion and the discipline of measuring visual defects. World-pinned stance feet and secondary cape motion make animation a technical problem as well as an aesthetic one.",
+    "question": "Why does a knight’s foot slide when the walk looks right at a steady pace?",
+    "approach": "A lone knight follows a road toward a castle under a large moon. The stride is driven by distance traveled, and the stance foot holds one point in world space.",
+    "practice": "The hard part was accelerating and stopping. Comparing the same transition in successive captures exposed movement a single still could hide.",
     "skills": [
       "Godot",
       "World composition",
@@ -421,25 +421,25 @@
     ],
     "steps": [
       {
-        "title": "Compose the route and distant landmarks",
-        "body": "Terrain, road and architecture builders establish the knight’s path through the world. Moonlight, sky and fog control how those shapes separate in a dark scene."
+        "title": "Lay out the road",
+        "body": "Terrain, road and architecture builders establish the route. Moonlight and fog separate the knight and the distant castle."
       },
       {
-        "title": "Keep feet attached to the ground",
-        "body": "The stride advances from measured distance rather than a free-running timer. A stance foot is latched in world space, while the body moves over it and the cape follows with secondary motion."
+        "title": "Anchor the foot",
+        "body": "The body travels over a stance foot held in place. Distance advances the stride, and the cape follows as a secondary movement."
       },
       {
-        "title": "Make iteration repeatable",
-        "body": "Named captures and visual checks make changes easier to compare. The animation source records a real acceleration-related foot-slide defect and the contact-latch correction used to fix it."
+        "title": "Check the change of speed",
+        "body": "The project records a foot-slide defect during acceleration. Latching the point of contact corrected the slide."
       }
     ],
-    "reflection": "A walk that looks correct at constant speed can fail during acceleration or stopping. Measuring the transitions exposed a defect that still-frame review would miss.",
-    "scope": "Native world and animation prototype; a public playable release is not currently linked."
+    "reflection": "A steady walk cycle passed the first visual check. Testing the transition into that walk exposed the slipping foot.",
+    "scope": "Native Godot world and animation prototype. The source is available."
   },
   "nullbloom": {
-    "question": "How can a familiar industrial place become unsettling when something in it learns from the player?",
-    "approach": "Nullbloom is a Godot night-shift reclamation prototype set in a drowned industrial city. Its current portfolio slice centers on a hostile double that learns from the player.",
-    "practice": "The prototype explores environmental atmosphere, encounter design and the readability of a pursuing threat. Its current presentation is a focused concept and development slice rather than a complete released campaign.",
+    "question": "How can a player tell that a pursuer is borrowing their own behavior?",
+    "approach": "The player works a reclamation shift in a drowned industrial city. A hostile double uses the player’s behavior as the basis for an encounter.",
+    "practice": "The question still under development is how clearly the double can signal the connection between something the player did and its next response.",
     "skills": [
       "Godot",
       "Atmospheric world design",
@@ -448,15 +448,15 @@
     ],
     "steps": [
       {
-        "title": "Establish an ordinary task in an uneasy place",
-        "body": "The night-shift reclamation setting gives the player work to do inside the drowned city. That everyday task is the frame for the threat."
+        "title": "Give the shift a job",
+        "body": "Reclamation work gives the player a reason to move through the city at night."
       },
       {
-        "title": "Give the threat a recognizable relationship",
-        "body": "The hostile double connects the danger to the player’s own behavior. The design question is how clearly that relationship can be communicated during play."
+        "title": "Introduce the double",
+        "body": "The threat has a direct connection to the player’s behavior. The prototype centers on making that connection legible in play."
       }
     ],
-    "reflection": "The core design question is how a player notices that the double is responding to them. Readable cause and effect matters as much as the atmosphere around the encounter.",
-    "scope": "Native development prototype; source and a public playable build are not currently linked."
+    "reflection": "The setting can make the pursuit unsettling on its own. The double still needs to do something recognizable enough for the player to connect it to their own actions.",
+    "scope": "Native development prototype with a project still. A public build and source are unavailable."
   }
 }
