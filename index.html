@@ -1,45 +1,223 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142b49"><meta name="description" content="A few things I've made. Games, websites, and experiments by Ian Gavilan.">
-<meta property="og:title" content="Ian Gavilan — A few things I've made"><meta property="og:description" content="Games, websites, and experiments. A student portfolio by Ian Gavilan."><meta property="og:type" content="website">
-<title>Ian Gavilan — A few things I've made</title>
-<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-<link rel="preload" as="font" type="font/ttf" crossorigin href="./assets/fonts/patrick-hand.ttf">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/nunito-latin.woff2">
-<script>document.documentElement.classList.add('js','loaded');window.finishPortfolioLoader=()=>{document.documentElement.classList.remove('intro-running');document.documentElement.classList.add('loaded','notebook-ready');};window.portfolioFailOpen=setTimeout(window.finishPortfolioLoader,4500);</script>
-  <script type="module" crossorigin src="./assets/index-a37EqhH8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BWXhnnJw.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122c4c">
+  <title>Ian Gavilan · Viola, software &amp; games</title>
+  <meta name="description" content="A violist’s portfolio of music software, interactive essays and games. Explore Off the Page, try Gradus and hear Ian Gavilan play Blue Hour Duo.">
+  <link rel="canonical" href="https://iangavilan31-dot.github.io/">
+  <meta property="og:title" content="Ian Gavilan · Selected work">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Music software, interactive essays and games by Ian Gavilan.">
+  <meta property="og:image" content="https://iangavilan31-dot.github.io/assets/project-off-the-page.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./projects/gradus/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./projects/gradus/assets/newsreader-latin-wght-italic-Bxi8ein9.woff2">
+  <script type="module" crossorigin src="./assets/index-BtCs3fsG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B8NhwEEQ.css">
 </head>
-<body>
-<a class="skip-link" href="#archive">Skip to all projects</a>
-<header class="site-header"><nav aria-label="Main navigation"><a href="#top" aria-current="location">home</a><a href="#about">about</a><a href="#work">projects</a><a href="#contact">contact <span aria-hidden="true">↗</span></a></nav></header>
-<div id="intro-stage" class="intro-stage" aria-hidden="true"><div class="opening-sketch"><svg viewBox="0 0 100 115" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path pathLength="1" d="M49 86q-6-20 2-51M49 62Q19 63 20 40q25-1 29 22M50 48q26 0 28-25-24 0-28 25"/><path pathLength="1" d="M17 91q34-6 66 0m-54 7h44"/></svg><p>opening the notebook<span class="opening-dots">…</span></p><div class="opening-rule"></div></div></div>
-<button id="skip-intro" class="intro-skip" type="button" hidden>skip intro ↗</button>
+<body id="top">
+<a class="skip" href="#work">Skip to projects</a>
+<header class="mast wrap">
+  <a href="#top" class="brand" aria-label="Ian Gavilan, home"><span class="monogram" aria-hidden="true">i<i>g</i></span><span>Portfolio &nbsp; / &nbsp; 2026</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#games">Games</a><a href="#about">About</a><a href="#archive">Index</a><a class="mail" href="#contact">Contact <span aria-hidden="true"><i class="diag down" aria-hidden="true"></i></span></a></nav>
+</header>
 <main>
-<section class="intro section-shell" id="top" aria-labelledby="hero-title">
- <div class="hero-layout"><div class="hero-copy"><p class="small-note hello-note">hello, i'm</p><h1 id="hero-title">ian gavilan</h1><svg class="name-underline" viewBox="0 0 320 18" fill="none" aria-hidden="true"><path pathLength="1" d="M5 9q83-6 155-2t151-3m-268 9q117-5 210-3"/></svg><p class="hero-description">Games, websites, and experiments.<br>A few things I’ve made, and a little about me.</p><a class="notebook-link hero-link" href="#work">take a look around <span aria-hidden="true">↘</span></a></div>
- <div class="garden-wrap"><button id="gardener" class="gardener" type="button" aria-label="Say hello to the alien gardener"></button><p class="garden-caption">a little room to grow.</p></div></div>
- <div class="hero-foot"><span class="page-note">01 / a work in progress, always</span><a href="#work" class="scroll-note">a few pages down <svg viewBox="0 0 18 33" fill="none" aria-hidden="true"><path pathLength="1" d="M8 1q5 13 0 28m-5-6 5 7 6-6"/></svg></a><span class="page-note hero-edition">ian's notebook</span></div>
-</section>
-<section class="work-section section-shell" id="work" aria-labelledby="work-title">
- <div class="section-heading reveal"><div><p class="eyebrow">02 / <span id="selected-count">15</span> selected pages</p><h2 id="work-title" data-type>a few things i've made.</h2></div><p class="section-aside">a few favorites,<br>in a different light.</p></div>
- <div id="featured-work" class="featured-work orbit-featured reveal" aria-label="Selected projects"></div>
- <div class="collection-links reveal"><a class="view-collection notebook-link" href="#archive">there's more in the notebook <span class="count-bracket">[<span data-count></span> projects]</span> <span aria-hidden="true">↗</span></a><button id="replay-intro" class="replay-intro" type="button">replay the little introduction ↺</button></div>
- <noscript><p class="noscript-message">Explore the project collection on <a href="https://github.com/iangavilan31-dot">my GitHub ↗</a>. Enable JavaScript to browse it here.</p></noscript>
-</section>
-<section class="about-section section-shell" id="about" aria-labelledby="about-title">
- <div class="about-layout reveal"><div class="about-heading"><p class="eyebrow">03 / in the margins</p><h2 id="about-title" data-type>a little about me.</h2><figure class="about-portrait"><div class="portrait-window"><img class="portrait-photo" src="./assets/ian-gavilan-beach.jpg" alt="Ian Gavilan at the beach" width="1206" height="2179" loading="lazy" decoding="async"></div><svg class="portrait-outline" viewBox="0 0 240 240" fill="none" aria-hidden="true"><path class="draw-path" pathLength="1" d="M120 7C183 5 234 56 233 120c2 63-50 115-113 113C57 236 5 184 7 120 5 57 57 5 120 7Z"/><path class="draw-path portrait-accent" pathLength="1" d="M34 190q15 24 44 33m132-166 7 13"/></svg></figure><p class="small-note about-annotation">usually one more idea<br>than i have tabs open.</p></div><div class="about-copy"><p class="about-lead">Hi, I’m Ian. A student who likes taking an idea a little too far.</p><p>Sometimes that turns into a game. Sometimes it’s a website, a music tool, or an experiment that started with “what if?” This is where all those things live.</p><p>I play viola, build across the web and game engines, and learn best by making something I can actually use.</p><div class="about-links"><a href="https://github.com/iangavilan31-dot" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="#music">a listening break ↓</a></div></div></div>
-</section>
-<section class="music-section section-shell reveal" id="music" aria-labelledby="music-title"><div class="music-heading"><p class="eyebrow">a note away from the keyboard</p><h2 id="music-title" data-type>a different kind of playing.</h2><p>I play viola, too.</p><button id="open-listening" class="viola-button" type="button" aria-expanded="false" aria-controls="listening-panel"><span id="music-viola" aria-hidden="true"></span><span>take a listening break <span aria-hidden="true">↗</span></span></button></div><div id="listening-panel" class="listening-panel" hidden><div class="listening-top"><p class="eyebrow">a recording</p><button id="close-listening" type="button" aria-label="Close listening panel">close ×</button></div><h3>Kenji Bunch,<br>Blue Hour Duo (2022)</h3><p class="recording-credit">From Ian Gavilan’s YouTube channel.</p><div class="music-player-shell"><div id="youtube-player"></div><p id="music-placeholder">A moment for music.<br>Press play when you’re ready.</p></div><div class="music-controls"><button id="music-play" type="button">Play recording ▷</button><button id="music-stop" type="button" disabled>Stop □</button><label>Volume<input id="music-volume" type="range" min="0" max="100" value="65" aria-label="Recording volume"></label></div><p id="music-status" role="status" aria-live="polite">No audio until you press play.</p><a class="recording-source" href="https://www.youtube.com/watch?v=issbFnuFc2g" target="_blank" rel="noopener noreferrer">Watch the original on YouTube ↗<span class="sr-only"> (opens in a new tab)</span></a></div><p class="music-aside small-note" id="music-aside">games. websites. notes on a page.<br>a few ways of making things.</p></section>
-<section class="archive-section section-shell" aria-labelledby="archive-title"><div class="archive" id="archive"><div class="archive-heading reveal"><div><p class="eyebrow">04 / the whole collection</p><h2 id="archive-title" data-type>all the little rabbit holes.</h2></div><button class="surprise-button" id="surprise-button" type="button" hidden>pick one for me <span aria-hidden="true">↝</span></button></div>
- <div class="archive-controls reveal"><div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="project-search" type="search" placeholder="find something…" autocomplete="off" aria-label="Search projects"><kbd aria-hidden="true">/</kbd></label></div>
- <div class="archive-meta"><p id="results-count" role="status" aria-live="polite">Gathering the collection…</p><label class="live-filter"><input type="checkbox" id="live-filter"><span>With a live link</span></label></div><div id="project-list" class="project-list"></div><div id="empty-state" class="empty-state" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34q-4-10 3-15m20 0q7 4 4 15M18 24h.1m12 0h.1m-11 8q5-4 10 0"/></svg><h3>No projects found.</h3><p>Try another word or give the filters a fresh start.</p><button class="round-button" id="clear-filters">Clear filters ↺</button></div><div class="archive-end"><button class="round-button" id="show-more" type="button" hidden>Show more projects ↓</button><p id="archive-end-note"></p></div>
-</div></section>
-<section class="contact-section section-shell reveal" id="contact" aria-labelledby="contact-title"><p class="eyebrow">05 / leave a note</p><h2 id="contact-title" data-type>something on your mind?</h2><p>I'd love to hear it.</p><a class="contact-email" href="mailto:iangavilan31@gmail.com">iangavilan31@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-actions"><button class="copy-email" id="copy-email" type="button">Copy email address <span aria-hidden="true">⧉</span></button><a href="https://github.com/iangavilan31-dot" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><span id="copy-status" class="sr-only" aria-live="polite"></span><svg class="contact-flower" viewBox="0 0 100 130" fill="none" aria-hidden="true"><path class="draw-path" pathLength="1" d="M51 118Q36 89 51 50m-4 43q-25-2-24-25 23 0 24 25m1-9q24 0 27-25-23 3-27 25M51 50c-30 9-30-10-11-14-21-14-7-29 8-11 1-27 22-24 17-2 23-12 30 8 8 14 26 8 17 27-3 17-5 23-22 23-19-4z"/><circle class="draw-path" pathLength="1" cx="56" cy="39" r="7"/></svg></section>
+  <section class="intro wrap" aria-labelledby="name">
+    <div>
+      <h1 id="name">Ian <i>Gavilan</i></h1>
+      <p>I play viola at Juilliard Pre-College. I make tools for musicians, interactive essays and games.</p>
+      <div class="start"><a href="#work">Explore my work <span>↓</span></a><a href="#music" class="listen"><svg viewBox="0 0 25 19" width="23" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8v4m4-8v11m4-13v15m4-11v7m4-9v11m4-7v3"/></svg>Hear me play</a></div>
+    </div>
+    <button type="button" id="gardener" aria-label="Play four plucked notes" title="Play the open strings of a viola"><svg class="gardener-art" viewBox="0 0 520 400" role="img" aria-labelledby="gardener-title gardener-desc">
+<title id="gardener-title">A curious alien tending a little glass garden</title><desc id="gardener-desc">A small, round alien waters a sprout inside a glass terrarium. Its antenna and leaves sway gently.</desc>
+<defs>
+ <pattern id="pencil-shade" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0v7" stroke="#9bc8ea" stroke-width=".8" opacity=".28"/></pattern>
+ <pattern id="soil-dots" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="4" r=".8" fill="#eee9db" opacity=".38"/><path d="m7 8 3-1" stroke="#b4d3e8" stroke-width=".7" opacity=".4"/></pattern>
+ <filter id="chalk-edge"><feTurbulence type="fractalNoise" baseFrequency=".065" numOctaves="3" seed="11" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g class="garden-ink" fill="none" stroke="#eee9db" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk-edge)">
+ <g class="ground-lines" opacity=".45"><path class="draw-path" pathLength="1" d="M65 336q100-8 180-2t202-2"/><path class="draw-path" pathLength="1" d="M103 344q80-4 118-1m113-1 62-1"/></g>
+ <g class="terrarium">
+  <path class="draw-path glass-outline" pathLength="1" d="M338 114c-1 27-40 47-49 80-13 46-6 99 12 121 21 26 105 28 126 0 19-25 25-75 10-122-11-34-46-51-47-79"/>
+  <ellipse class="draw-path" pathLength="1" cx="364" cy="113" rx="28" ry="7"/><path class="draw-path" pathLength="1" d="M338 111v10q26 12 52 0v-10"/>
+  <path fill="#8ab3d9" fill-opacity=".045" stroke="none" d="M338 124c-4 24-39 43-48 80-10 43-6 88 14 111 19 23 100 25 121 0 21-25 25-68 10-111-12-35-42-52-46-80z"/>
+  <path class="draw-path" pathLength="1" d="M297 288q68-14 136 1m-134 13q64 22 132 1" stroke="#9dc8e8" opacity=".7"/>
+  <path fill="url(#soil-dots)" stroke="none" d="M296 290q70-15 138 0l-9 24q-60 32-121-1z"/>
+  <path class="draw-path" pathLength="1" d="M302 300q63 25 124 2M308 311q50 18 111 1" opacity=".28"/>
+  <g class="plant plant-main">
+   <path class="draw-path" pathLength="1" d="M364 293c-4-27-5-55 3-89" stroke="#a2cce9"/>
+   <path class="draw-path leaf-fill" pathLength="1" d="M362 257c-31 0-43-19-45-37 22 1 42 8 45 37z" fill="#9ecae5" fill-opacity=".12"/>
+   <path class="draw-path" pathLength="1" d="m326 231 35 25" opacity=".65"/>
+   <path class="draw-path leaf-fill" pathLength="1" d="M363 239c25 1 43-18 44-39-26 2-40 16-44 39z" fill="#9ecae5" fill-opacity=".16"/>
+   <path class="draw-path" pathLength="1" d="m397 212-33 26" opacity=".65"/>
+   <path class="draw-path leaf-fill" pathLength="1" d="M367 210c-19-10-20-29-11-42 17 11 21 25 11 42z" fill="#9ecae5" fill-opacity=".12"/>
+   <path class="draw-path" pathLength="1" d="m359 179 8 29" opacity=".65"/>
+  </g>
+  <g class="plant plant-small" stroke="#a2cce9" stroke-width="1.4"><path class="draw-path" pathLength="1" d="M321 294q-3-14 4-28m-3 13q-17-1-17-14 17 0 17 14m2-5q13 0 14-13-11-1-14 13"/></g>
+  <g opacity=".3" stroke-width="1.1"><path class="draw-path" pathLength="1" d="M304 204q-11 25-8 49m8-63-3 7m113 40q4 20-1 35"/><path class="draw-path" pathLength="1" d="m401 153 14 17"/></g>
+  <path class="draw-path" pathLength="1" d="M354 128q9 3 20 0" opacity=".4"/>
+ </g>
+ <g class="alien-body">
+  <g class="antenna"><path class="draw-path" pathLength="1" d="M169 171q-20-31-5-51"/><path class="draw-path" pathLength="1" d="M164 123q-19-1-22-18 23-1 22 18z" fill="#9ecae5" fill-opacity=".2"/><path class="draw-path" pathLength="1" d="M164 122q-1-19 17-23 3 19-17 23z" fill="#9ecae5" fill-opacity=".13"/></g>
+  <path class="draw-path" pathLength="1" fill="#253f60" d="M124 250c-14-42 6-84 43-88 39-5 72 24 72 66 0 27-9 46-27 60 3 13 21 26 10 34-9 7-29-9-35-17-3 17-6 29-17 29-12 0-8-21-8-29-8 14-17 23-28 19-12-6 7-22 9-29-24 13-42 15-46 6-6-12 24-19 33-26-2-7-4-17-6-25z"/>
+  <path fill="url(#pencil-shade)" stroke="none" d="M124 250c-14-42 6-84 43-88 39-5 72 24 72 66 0 27-9 46-27 60 3 13 21 26 10 34-9 7-29-9-35-17-3 17-6 29-17 29-12 0-8-21-8-29-8 14-17 23-28 19-12-6 7-22 9-29-24 13-42 15-46 6-6-12 24-19 33-26-2-7-4-17-6-25z"/>
+  <path class="draw-path" pathLength="1" d="M129 234q-6-29 9-47m3-5 5-4" stroke="#9ecae5" opacity=".65"/>
+  <g class="alien-eyes"><ellipse cx="170" cy="216" rx="13" ry="18" fill="#f1eddf" stroke="none"/><ellipse cx="211" cy="211" rx="12" ry="17" fill="#f1eddf" stroke="none"/>
+   <g class="pupils" fill="#162c48" stroke="none"><ellipse cx="174" cy="218" rx="6.5" ry="10"/><ellipse cx="215" cy="213" rx="6" ry="9.5"/><circle cx="176" cy="214" r="2" fill="#f1eddf"/><circle cx="217" cy="209" r="1.8" fill="#f1eddf"/></g>
+  </g>
+  <path class="draw-path smile" pathLength="1" d="M187 243q9 7 16-2"/>
+  <g stroke="#9ecae5" opacity=".6" stroke-width="1.4"><path class="draw-path" pathLength="1" d="m151 239 5 1m-3 4 5 1m64-12 4-2m-3 7 4-2"/></g>
+  <path class="draw-path" pathLength="1" d="M127 270q-28-19-33-4c-3 8 10 12 17 15"/>
+ </g>
+ <g class="watering-arm">
+  <path class="draw-path" pathLength="1" d="M225 260q23 5 32-13c5-10-2-17-6-12-3 6-2 14-8 15l-14-1" fill="#253f60"/>
+  <g class="watering-can" stroke="#a5cde9">
+   <path class="draw-path" pathLength="1" d="m248 223 39-5 4 33q-19 9-36 3z" fill="#1b3452"/><path class="draw-path" pathLength="1" d="m287 228 20-13 5 4-22 28M252 229c-23-13-23 20 2 13M248 222q15-8 39-4m-27-1 3-10 9-2 6 12"/>
+   <path class="draw-path" pathLength="1" d="m306 214 8 9m-55 5 19-3m-17 8 18-3m-17 9 17-3" opacity=".5" stroke-width="1"/>
+  </g>
+ </g>
+ <g class="water-drops" stroke="#a5cde9" stroke-width="1.4"><path class="drop drop-one" d="m319 225 2 5"/><path class="drop drop-two" d="m326 236 2 4"/><path class="drop drop-three" d="m333 249 2 5"/></g>
+ <g class="garden-spark" stroke="#b1d6ee" stroke-width="1.1"><path class="draw-path" pathLength="1" d="m413 139 1-8m-5 5 8-1m-112 34 1-5m-4 3 6-1"/></g>
+</g></svg><span class="hand">C &nbsp; G &nbsp; D &nbsp; A</span></button>
+  </section>
+  <section id="work" class="wrap section">
+    <div class="heading"><h2>Selected <i>work</i></h2><a href="#archive">Project index &nbsp; <i class="diag down" aria-hidden="true"></i></a></div>
+    <div class="grid"><article>
+    <a class="frame" href="./projects/off-the-page/" aria-label="Open Off the Page">
+      <img src="./assets/project-off-the-page.jpg" alt="" loading="eager" decoding="async" fetchpriority="high">
+      <img class="alt" src="./assets/off-the-page-bach.webp" alt="" loading="lazy">
+    </a>
+    <div class="meta"><span class="label">01 &nbsp; / &nbsp; Interactive essay</span><a class="notes" data-info="off-the-page" href="#project=off-the-page">Project notes <span>+</span></a></div>
+    <h3><a href="./projects/off-the-page/">Off the Page <span aria-hidden="true"><i class="diag" aria-hidden="true"></i></span></a></h3>
+    <p>What happened to improvisation in classical music? Follow a thread from Bach’s fugue at the Prussian court to a solo by John Coltrane.</p>
+  </article>
+<article>
+    <a class="frame" href="./projects/afterimage/" aria-label="Open Afterimage">
+      <img src="./assets/project-afterimage.png" alt="" loading="eager" decoding="async" >
+      
+    </a>
+    <div class="meta"><span class="label">02 &nbsp; / &nbsp; Digital exhibition</span><a class="notes" data-info="afterimage" href="#project=afterimage">Project notes <span>+</span></a></div>
+    <h3><a href="./projects/afterimage/">Afterimage <span aria-hidden="true"><i class="diag" aria-hidden="true"></i></span></a></h3>
+    <p>Drag a marble head apart, then see how the same movement changes a field of type.</p>
+  </article>
+<article>
+    <a class="frame" href="./projects/gradus/" aria-label="Open Gradus">
+      <img src="./assets/project-gradus-test.webp" alt="" loading="lazy" decoding="async" >
+      
+    </a>
+    <div class="meta"><span class="label">03 &nbsp; / &nbsp; Audio engineering</span><a class="notes" data-info="gradus" href="#project=gradus">Project notes <span>+</span></a></div>
+    <h3><a href="./projects/gradus/">Gradus <span aria-hidden="true"><i class="diag" aria-hidden="true"></i></span></a></h3>
+    <p>A practice tool for viola. It checks whether I played the right note, how far it was from pitch and when I came in.</p>
+  </article>
+<article>
+    <a class="frame" href="https://iangavilan31-dot.github.io/the-red-archive/" aria-label="Open The Red Archive">
+      <img src="./assets/project-the-red-archive.jpg" alt="" loading="lazy" decoding="async" >
+      
+    </a>
+    <div class="meta"><span class="label">04 &nbsp; / &nbsp; Interactive museum</span><a class="notes" data-info="the-red-archive" href="#project=the-red-archive">Project notes <span>+</span></a></div>
+    <h3><a href="https://iangavilan31-dot.github.io/the-red-archive/">The Red Archive <span aria-hidden="true"><i class="diag" aria-hidden="true"></i></span></a></h3>
+    <p>What makes a claim convincing? Search a collection of clippings on philosophy, myth and rumor, then test a claim against its sources.</p>
+  </article>
+<article>
+    <a class="frame" href="./projects/icarvs/" aria-label="Open ICARVS">
+      <img src="./assets/project-icarvs.png" alt="" loading="lazy" decoding="async" >
+      
+    </a>
+    <div class="meta"><span class="label">05 &nbsp; / &nbsp; WebGL study</span><a class="notes" data-info="icarvs" href="#project=icarvs">Project notes <span>+</span></a></div>
+    <h3><a href="./projects/icarvs/">ICARVS <span aria-hidden="true"><i class="diag" aria-hidden="true"></i></span></a></h3>
+    <p>A single figure changes from flesh to marble to wire. The sun stays put as the wings break into points.</p>
+  </article>
+<article>
+    <a class="frame" href="./projects/theory-studio/" aria-label="Open Theory Studio">
+      <img src="./assets/project-theory-studio.jpg" alt="" loading="lazy" decoding="async" >
+      
+    </a>
+    <div class="meta"><span class="label">06 &nbsp; / &nbsp; Music software</span><a class="notes" data-info="theory-studio" href="#project=theory-studio">Project notes <span>+</span></a></div>
+    <h3><a href="./projects/theory-studio/">Theory Studio <span aria-hidden="true"><i class="diag" aria-hidden="true"></i></span></a></h3>
+    <p>One bass line can support several harmonizations. Compare the voices and trace a rule violation to the notes that caused it.</p>
+  </article></div>
+  </section>
+  <section id="games" class="section wrap">
+    <div class="heading"><h2>Game <i>footage</i></h2><span class="label">Gameplay recordings</span></div>
+    <div class="screening">
+      <div id="screen"><video controls playsinline preload="none" poster="./assets/reel-posters/mudwater.jpg" aria-label="Mudwater Shift gameplay" src="./assets/videos/reels/mudwater.mp4"></video>
+  <div class="meta"><span class="label">In development · 0:18 · Sound</span><a href="./making/mudwater-shift/">Build notes <i class="diag" aria-hidden="true"></i></a></div>
+  <h3>Mudwater Shift</h3><p>A fishing game in development. Watch for the splash beyond the bow, then look beside the net.</p>
+  <div class="actions"><a href="./assets/videos/reels/mudwater.mp4">Open video <i class="diag" aria-hidden="true"></i></a></div></div>
+      <div id="playlist" aria-label="Select a gameplay recording" role="group"><a class="track" href="./making/mudwater-shift/" data-video="mudwater-shift" aria-current="true"><img loading="lazy" src="./assets/reel-posters/mudwater.jpg" alt=""><span>Mudwater Shift</span><small>0:18</small></a>
+<a class="track" href="./making/impossible-lab/" data-video="impossible-lab" ><img loading="lazy" src="./assets/reel-posters/impossible-lab-materials.jpg" alt=""><span>Impossible Lab</span><small>0:20</small></a>
+<a class="track" href="./making/croakdown-native/" data-video="croakdown-native" ><img loading="lazy" src="./assets/reel-posters/croakdown-native-poster.jpg" alt=""><span>CRACKDOWN</span><small>0:12</small></a>
+<a class="track" href="./making/pocket-gods/" data-video="pocket-gods" ><img loading="lazy" src="./assets/reel-posters/pocket-gods-poster.jpg" alt=""><span>Pocket Gods</span><small>0:11</small></a>
+<a class="track" href="./making/slime-rangers/" data-video="slime-rangers" ><img loading="lazy" src="./assets/reel-posters/slime-rangers-poster.jpg" alt=""><span>Slime Rangers</span><small>0:10</small></a></div>
+    </div>
+    <noscript><p>Use the game titles to open individual recordings.</p></noscript>
+  </section>
+  <section id="about" class="section wrap">
+    <div class="heading"><h2>About <i>me</i></h2><span class="label">Viola &amp; writing</span></div>
+    <div class="bio">
+      <div class="portrait"><img src="./assets/ian-gavilan-beach.jpg" loading="lazy" width="1206" height="2179" alt="Ian Gavilan on the beach"></div>
+      <div class="bio-copy">
+        <p class="lead">When a run sounds uneven, I want to know which note came in early.</p>
+        <p>That’s the sort of question I work on in Gradus. I can slow a passage down, look at the timing of each attack and try it again. Off the Page asks a different question I have as a classical player. How much of the music in front of me used to be made up on the spot?</p>
+        <div class="credits">
+          <a href="https://youngarts.org/blog/winner/ian-gavilan/">YoungArts <span>Classical Music · Viola <i class="diag" aria-hidden="true"></i></span></a>
+          <a href="https://www.carnegiehall.org/Education/Programs/National-Youth-Ensembles/NYO2/Orchestra-Roster">Carnegie Hall’s NYO2 <span>Viola · 2026 <i class="diag" aria-hidden="true"></i></span></a>
+          <a href="https://d-etoday.org/blog/2026/04/17/2026-scholastic-art-writing-award-recipients/">Scholastic National Silver Medal <span>Critical Essay · 2026 <i class="diag" aria-hidden="true"></i></span></a>
+        </div>
+        <div id="music">
+          <button id="listen" type="button" aria-controls="recording" aria-expanded="false" hidden><span class="playmark" aria-hidden="true"></span><span><strong>Blue Hour Duo</strong><small>Kenji Bunch · Performance</small></span></button>
+          <a class="original" href="https://www.youtube.com/watch?v=issbFnuFc2g" target="_blank" rel="noopener noreferrer">Watch on YouTube <i class="diag" aria-hidden="true"></i></a>
+          <div id="recording" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="archive" class="section wrap">
+    <div class="heading"><h2>Project <i>index</i></h2><span class="label" id="counter" role="status">33 projects</span></div>
+    <div class="controls" hidden><div id="filters" role="group" aria-label="Filter projects"></div><label class="search"><span class="sr">Search projects</span><input type="search" id="search" placeholder="Search projects" autocomplete="off"><kbd>/</kbd></label></div>
+    <div id="rows"><div class="row" data-id="off-the-page"><a href="./projects/off-the-page/"><small>01</small><strong>Off the Page</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="off-the-page" href="#project=off-the-page" aria-label="Notes for Off the Page">+</a></div>
+<div class="row" data-id="afterimage"><a href="./projects/afterimage/"><small>02</small><strong>Afterimage</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="afterimage" href="#project=afterimage" aria-label="Notes for Afterimage">+</a></div>
+<div class="row" data-id="gradus"><a href="./projects/gradus/"><small>03</small><strong>Gradus</strong><span>Apps</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="gradus" href="#project=gradus" aria-label="Notes for Gradus">+</a></div>
+<div class="row" data-id="the-red-archive"><a href="https://iangavilan31-dot.github.io/the-red-archive/"><small>04</small><strong>The Red Archive</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="the-red-archive" href="#project=the-red-archive" aria-label="Notes for The Red Archive">+</a></div>
+<div class="row" data-id="icarvs"><a href="./projects/icarvs/"><small>05</small><strong>ICARVS</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="icarvs" href="#project=icarvs" aria-label="Notes for ICARVS">+</a></div>
+<div class="row" data-id="theory-studio"><a href="./projects/theory-studio/"><small>06</small><strong>Theory Studio</strong><span>Apps</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="theory-studio" href="#project=theory-studio" aria-label="Notes for Theory Studio">+</a></div>
+<div class="row" data-id="mudwater-shift"><a href="./making/mudwater-shift/"><small>07</small><strong>Mudwater Shift</strong><span>Games</span><span>In development</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="mudwater-shift" href="#project=mudwater-shift" aria-label="Notes for Mudwater Shift">+</a></div>
+<div class="row" data-id="impossible-lab"><a href="./projects/impossible-lab/"><small>08</small><strong>Impossible Lab</strong><span>Games</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="impossible-lab" href="#project=impossible-lab" aria-label="Notes for Impossible Lab">+</a></div>
+<div class="row" data-id="croakdown-native"><a href="./making/croakdown-native/"><small>09</small><strong>CRACKDOWN</strong><span>Games</span><span>Native prototype</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="croakdown-native" href="#project=croakdown-native" aria-label="Notes for CRACKDOWN">+</a></div>
+<div class="row" data-id="pocket-gods"><a href="./making/pocket-gods/"><small>10</small><strong>Pocket Gods</strong><span>Games</span><span>Native prototype</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="pocket-gods" href="#project=pocket-gods" aria-label="Notes for Pocket Gods">+</a></div>
+<div class="row" data-id="slime-rangers"><a href="./making/slime-rangers/"><small>11</small><strong>Slime Rangers</strong><span>Games</span><span>Native prototype</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="slime-rangers" href="#project=slime-rangers" aria-label="Notes for Slime Rangers">+</a></div>
+<div class="row" data-id="axiom"><a href="./projects/axiom/"><small>12</small><strong>Axiom</strong><span>Apps</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="axiom" href="#project=axiom" aria-label="Notes for Axiom">+</a></div>
+<div class="row" data-id="afterlives"><a href="./projects/afterlives/"><small>13</small><strong>Afterlives</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="afterlives" href="#project=afterlives" aria-label="Notes for Afterlives">+</a></div>
+<div class="row" data-id="ember"><a href="./projects/ember/"><small>14</small><strong>Ember</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="ember" href="#project=ember" aria-label="Notes for Ember">+</a></div>
+<div class="row" data-id="tactus"><a href="https://github.com/iangavilan31-dot/tactus"><small>15</small><strong>Tactus</strong><span>Apps</span><span>Local project</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="tactus" href="#project=tactus" aria-label="Notes for Tactus">+</a></div>
+<div class="row" data-id="leah-gavilan"><a href="https://leah-gavilan.pages.dev"><small>16</small><strong>Leah Gavilan</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="leah-gavilan" href="#project=leah-gavilan" aria-label="Notes for Leah Gavilan">+</a></div>
+<div class="row" data-id="gavika"><a href="https://gavika.pages.dev"><small>17</small><strong>Gavika</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="gavika" href="#project=gavika" aria-label="Notes for Gavika">+</a></div>
+<div class="row" data-id="neighbor-ready"><a href="./projects/neighbor-ready/"><small>18</small><strong>NeighborReady</strong><span>Apps</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="neighbor-ready" href="#project=neighbor-ready" aria-label="Notes for NeighborReady">+</a></div>
+<div class="row" data-id="holo-atlas"><a href="https://iangavilan31-dot.github.io/holo-atlas/"><small>19</small><strong>Spyglass</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="holo-atlas" href="#project=holo-atlas" aria-label="Notes for Spyglass">+</a></div>
+<div class="row" data-id="pane"><a href="./projects/pane/"><small>20</small><strong>Pane</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="pane" href="#project=pane" aria-label="Notes for Pane">+</a></div>
+<div class="row" data-id="the-network"><a href="https://iangavilan31-dot.github.io/the-network/"><small>21</small><strong>The Network</strong><span>Apps</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="the-network" href="#project=the-network" aria-label="Notes for The Network">+</a></div>
+<div class="row" data-id="velour"><a href="./projects/velour/"><small>22</small><strong>Velour</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="velour" href="#project=velour" aria-label="Notes for Velour">+</a></div>
+<div class="row" data-id="mirefall"><a href="./projects/mirefall/"><small>23</small><strong>Mirefall</strong><span>Games</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="mirefall" href="#project=mirefall" aria-label="Notes for Mirefall">+</a></div>
+<div class="row" data-id="sable-seas"><a href="./projects/sable-seas/"><small>24</small><strong>Sable Seas</strong><span>Games</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="sable-seas" href="#project=sable-seas" aria-label="Notes for Sable Seas">+</a></div>
+<div class="row" data-id="ink-out"><a href="./projects/ink-out/"><small>25</small><strong>INK/OUT</strong><span>Games</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="ink-out" href="#project=ink-out" aria-label="Notes for INK/OUT">+</a></div>
+<div class="row" data-id="umber"><a href="./projects/umber/"><small>26</small><strong>Umber Studio</strong><span>Web</span><span>Design study</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="umber" href="#project=umber" aria-label="Notes for Umber Studio">+</a></div>
+<div class="row" data-id="spectral"><a href="./projects/spectral/"><small>27</small><strong>Spectral</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="spectral" href="#project=spectral" aria-label="Notes for Spectral">+</a></div>
+<div class="row" data-id="nocturne"><a href="./projects/nocturne/"><small>28</small><strong>Nocturne</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="nocturne" href="#project=nocturne" aria-label="Notes for Nocturne">+</a></div>
+<div class="row" data-id="blossom-and-blade"><a href="./projects/blossom-and-blade/"><small>29</small><strong>Blossom &amp; Blade</strong><span>Web</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="blossom-and-blade" href="#project=blossom-and-blade" aria-label="Notes for Blossom &amp; Blade">+</a></div>
+<div class="row" data-id="ethan-tajalle-conductor"><a href="./projects/ethan-tajalle-conductor/"><small>30</small><strong>Ethan Tajalle — concept</strong><span>Web</span><span>Design study</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="ethan-tajalle-conductor" href="#project=ethan-tajalle-conductor" aria-label="Notes for Ethan Tajalle — concept">+</a></div>
+<div class="row" data-id="concrete-dreams"><a href="./projects/concrete-dreams/"><small>31</small><strong>Concrete Dreams</strong><span>Creative</span><span>Live demo</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="concrete-dreams" href="#project=concrete-dreams" aria-label="Notes for Concrete Dreams">+</a></div>
+<div class="row" data-id="main-street-barbershop"><a href="./projects/main-street-barbershop/"><small>32</small><strong>Main Street</strong><span>Web</span><span>Design study</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="main-street-barbershop" href="#project=main-street-barbershop" aria-label="Notes for Main Street">+</a></div>
+<div class="row" data-id="ricardo-barber-shop"><a href="./projects/ricardo-barber-shop/"><small>33</small><strong>Ricardo Barber Shop</strong><span>Web</span><span>Design study</span><b aria-hidden="true"><i class="diag" aria-hidden="true"></i></b></a><a class="notes" data-info="ricardo-barber-shop" href="#project=ricardo-barber-shop" aria-label="Notes for Ricardo Barber Shop">+</a></div></div>
+    <p id="empty" hidden>No matching projects. <button id="clear">Clear filters</button></p>
+    <button type="button" class="more" hidden>Show all projects ↓</button>
+  </section>
 </main>
-<footer class="site-footer section-shell"><p>Ian Gavilan © <span id="footer-year">2026</span></p><span class="small-note">always making something.</span><button id="motion-toggle" type="button" aria-pressed="false" aria-label="Reduce animations">motion: on</button><a href="#top">back to top ↑</a></footer>
-<dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-top"><span id="dialog-eyebrow"></span><button id="close-dialog" class="close-dialog" type="button" aria-label="Close project details">close / esc <span aria-hidden="true">×</span></button></div><div id="dialog-image" class="dialog-image"></div><div id="dialog-reel" class="dialog-reel" hidden></div><div class="dialog-content"><div class="dialog-title-row"><div id="dialog-mascot" aria-hidden="true"></div><h2 id="dialog-title"></h2><span id="dialog-status" class="status"></span></div><p id="dialog-summary" class="dialog-summary"></p><div id="dialog-detail" class="dialog-detail"></div><ul id="dialog-tags" class="dialog-tags" aria-label="Project technologies"></ul><div id="dialog-links" class="dialog-links"></div></div></div></dialog>
-<div id="hover-preview" class="hover-preview" aria-hidden="true"><img src="" alt=""><span>take a closer look ↗</span></div>
+<footer id="contact" class="wrap">
+ <span class="label">Get in touch</span>
+ <a class="email" href="mailto:iangavilan31@gmail.com">iangavilan31@gmail.com <span><i class="diag" aria-hidden="true"></i></span></a>
+ <div class="foot"><span>© Ian Gavilan 2026</span><button type="button" id="motion" aria-pressed="false" hidden>Reduce motion</button><a href="#top">Back to top ↑</a></div>
+</footer>
+<dialog id="details" aria-labelledby="detail-title"><form method="dialog"><span class="label">Project notes</span><button value="close" autofocus>Close ×</button></form><div id="detail-body"></div></dialog>
 </body></html>

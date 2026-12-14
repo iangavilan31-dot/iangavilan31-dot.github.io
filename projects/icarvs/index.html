@@ -35,5 +35,18 @@
   <div class="word">icarvs<span class="dot">.</span></div>
   <div class="tag" id="tag">01 &#183; flesh</div>
   <div class="msg" id="msg"></div>
+<nav id="plates" aria-label="Choose a material">
+<button aria-label="Flesh">01</button><button aria-label="Marble">02</button><button aria-label="Facets">03</button><button aria-label="Wire">04</button><button aria-label="Points">05</button><button aria-label="Finale">End</button></nav>
+<style>
+#plates{position:fixed;right:36px;bottom:32px;display:flex;gap:3px;background:#efe9dce6;border-radius:7px}
+#plates button{border:0;background:none;color:#28231b;font:13px monospace;cursor:pointer;width:40px;height:38px;border-radius:6px}
+#plates button[aria-pressed=true]{background:#241f18;color:#fff5e7}
+#plates button:hover{box-shadow:inset 0 0 0 1px}
+#msg{max-width:min(90vw,480px)}.unavailable #stage{background:#efe9dc url('./plates/00-photo.png') center / contain no-repeat}
+.unavailable #plates,.unavailable #survey,.unavailable .ruler,.unavailable .spacer,.unavailable .tag,.unavailable .chapter{display:none}
+.unavailable #msg{top:90%;background:#efe9dc;padding:6px}
+@media(max-width:680px){#plates{bottom:20px;right:14px}#plates button{width:32px;height:40px}.word{font-size:18px;left:14px;bottom:30px}.chapter{top:72px;left:20px;bottom:auto;max-width:80vw;font-size:18px}.tag{right:20px;top:25px}#survey{display:none}}
+</style>
+<script type="module" src="./plates.js"></script>
 </body>
 </html>

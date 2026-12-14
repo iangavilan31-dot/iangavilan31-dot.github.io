@@ -44,6 +44,31 @@
       </header>
 
       <main id="work">
+        <section class="panel" id="example-audio" aria-label="Pitch test" hidden>
+          <div class="example-head"><h2 class="panel__title serif">Can you hear the third note?</h2>
+          <button class="ctl ctl--primary" type="button" id="example-run">Play pitch test</button></div>
+          <p class="aside">Move E3 sharp or flat in a synthesized C major scale. The pitch detector measures all eight notes. No microphone or practice log required.</p>
+          <div class="example-grid">
+            <label for="detune">E3 <input id="detune" type="range" min="-40" max="40" value="-24" step="1"><output id="detune-output" for="detune">−24¢</output></label>
+            <ol id="example-notes" aria-label="Detected pitch offsets"></ol>
+          </div>
+          <p class="label" id="example-status" role="status"></p>
+        </section>
+        <style>
+        #example-audio{margin-bottom:var(--gap-half)}#example-audio :is(.aside,.label){color:#cdc2b7}
+        #example-audio .aside{max-width:none;margin:8px 0 14px}
+        .example-head,.example-grid,#example-audio label{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+        #example-audio label{font:500 13px monospace;color:#ffb956}
+        #detune{width:145px;accent-color:#ffb956}
+        #detune-output{width:4ch}
+        #example-notes{display:grid;grid-template-columns:repeat(8,1fr);flex:1;min-width:min(100%,405px);gap:3px;list-style:none;margin:0;padding:0}
+        #example-notes li{display:grid;place-items:center;padding:7px 0;background:#ffffff09;font:12px/1.55 monospace;border-radius:3px}
+        #example-notes li.target{color:#ffb956;border-bottom:1px solid}
+        #example-notes li[data-active]{background:#ffb956;color:#1c1712}
+        #example-status{margin-top:12px;line-height:1.7}
+        </style>
+        <script type="module" src="./pitch-test.js"></script>
+
         <!-- ============================================== the meter ==== -->
         <section class="meter" aria-labelledby="meter-h">
           <div class="meter__head">
@@ -233,9 +258,7 @@
               <p class="aside">
                 Pitch is found with YIN over a 2048-sample window; onsets come from spectral flux and
                 are then validated against the pitch track, so a note release is not mistaken for a
-                note. Measured on synthesised material with a known answer, the detector is within
-                0.7 cents across the viola's whole range. On a real instrument in a real room it will
-                be worse, and this instrument will still only ever report what it actually measured.
+                note. Room noise, bow changes and overtones can affect the reading on a real instrument.
               </p>
               <p class="note-badge" id="latency-note">Input latency lands in the offset, not the spread</p>
             </section>

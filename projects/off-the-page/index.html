@@ -11,5 +11,20 @@
   </head>
   <body>
     <div id="app"></div>
-  </body>
+  <nav id="chapters" aria-label="Chapters" hidden>
+  <button id="previous" aria-label="Previous chapter">&lsaquo;</button>
+  <select aria-label="Jump to chapter"></select>
+  <button id="next" aria-label="Next chapter">&rsaquo;</button>
+</nav>
+<style>
+#chapters:not([hidden]){position:fixed;right:14px;top:12px;z-index:90;display:flex;align-items:center;background:#211e19;color:#fff6de;border:1px solid #e9dfc166;border-radius:3px;box-shadow:0 3px 16px #0001}
+#chapters select{cursor:pointer;padding:0 4px;font:600 12px system-ui;background:#211e19;color:inherit;border:0;height:36px;width:153px}
+#chapters button{background:none;font:24px Georgia;color:inherit;line-height:1;height:36px;width:34px}
+#chapters button:disabled{opacity:.4}
+#chapters :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.panel:focus{outline:none}
+@media(max-width:850px){#chapters:not([hidden]){right:6px;top:6px}#chapters select{width:88px;font-size:11px}#chapters button{width:30px}.panel .era{max-width:calc(100vw - 200px)}.hero .era{margin-top:36px;max-width:100%}}
+</style>
+<script type="module" src="./chapters.js"></script>
+</body>
 </html>
