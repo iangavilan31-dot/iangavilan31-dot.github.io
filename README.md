@@ -8,9 +8,9 @@ Run `npm ci`, then `npm run dev`. The local port is 5140. Run `npm run build` an
 
 ## Editing
 
-- Use `public/data/projects.json` for the index. Six entries marked `featured` appear in the opening gallery. The order of projects with gameplay recordings determines the playlist. Make sure each prototype has the correct status.
-- Keep build notes in `public/data/game-stories.json`. The build generates the individual pages in `public/making/`. Old bookmarks to retired guides lead back to the games section.
-- Edit the landing page in `index.html`, `src/styles.css`, `src/render.js` and `src/main.js`. Vite renders the links and summaries into HTML at build time. Search, project notes and media controls enhance the static page.
+- The landing page uses the original notebook layout, opening animation, gardener, music panel and project carousel. Keep the artwork in `src/notebook-art.js`, motion and audio in `src/experience.js`, carousel in `src/project-orbit.js`, and typography and layout in `src/styles.css`.
+- Update `public/data/projects.json` for the searchable collection. The three groups in `renderFeatured` in `src/main.js` have five entries each. Keep the six featured websites and all five game reels in the carousel.
+- Edit `public/data/game-stories.json` for build notes. The build generates the notebook pages in `public/making/`. Old game bookmarks lead to the games tab.
 - The archived builds in `public/projects/` include changes specific to this edition. Check the chapter picker, four-part harmony example, pitch test, room navigation and material controls before replacing these builds. External sites are separate deployments.
 - Use the existing gameplay clips, stills, photo and fonts within their respective licenses and permissions. Keep the .nojekyll marker. Publish the contents of `dist/` only.
 
