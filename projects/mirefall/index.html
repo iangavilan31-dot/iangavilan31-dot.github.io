@@ -34,8 +34,18 @@
 </style>
   <script type="module" crossorigin src="./assets/index-Zc3r7Cj-.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-CUnkH_9p.js">
+
+<!-- portfolio metadata -->
+<meta name="description" content="Follow a giant moth through a flooded village in a third-person browser game.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:title" content="Mirefall · Ian Gavilan">
+<meta property="og:description" content="Follow a giant moth through a flooded village in a third-person browser game.">
+<meta property="og:image" content="https://iangavilan31-dot.github.io/assets/project-mirefall.jpg">
+<meta property="og:url" content="https://iangavilan31-dot.github.io/projects/mirefall/">
+<meta property="og:type" content="website">
+<style>.return-ig{position:fixed!important;top:-200px!important;left:10px!important;z-index:2147483646!important;padding:12px 16px!important;background:#132c49!important;color:white!important;font:16px/1.5 system-ui,sans-serif!important;pointer-events:auto!important}.return-ig:focus{top:10px!important}</style>
 </head>
-<body>
+<body><a href="/#project=mirefall" class="return-ig">Return to Mirefall notes</a>
   <div id="app">
     <canvas id="gl"></canvas>
     <div id="ui-root"></div>
@@ -51,7 +61,11 @@
       const f = document.getElementById('fatal');
       if (!f) return;
       f.classList.remove('hidden');
-      f.textContent = 'FATAL\n\n' + (e.error && e.error.stack ? e.error.stack : e.message);
+      document.getElementById('boot').classList.add('gone');
+      f.textContent = 'Mirefall could not start on this device. Try reloading in a browser with WebGL enabled. ';
+      const link = document.createElement('a');
+      link.href = '/making/mirefall/'; link.style.color='inherit'; link.textContent = 'View the game notes';
+      f.append(link);
       window.__MIREFALL_FATAL__ = e.error ? (e.error.stack || e.error.message) : e.message;
     });
     window.addEventListener('unhandledrejection', (e) => {

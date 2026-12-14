@@ -1,7 +1,7 @@
-(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const t of document.querySelectorAll('link[rel="modulepreload"]'))r(t);new MutationObserver(t=>{for(const s of t)if(s.type==="childList")for(const c of s.addedNodes)c.tagName==="LINK"&&c.rel==="modulepreload"&&r(c)}).observe(document,{childList:!0,subtree:!0});function a(t){const s={};return t.integrity&&(s.integrity=t.integrity),t.referrerPolicy&&(s.referrerPolicy=t.referrerPolicy),t.crossOrigin==="use-credentials"?s.credentials="include":t.crossOrigin==="anonymous"?s.credentials="omit":s.credentials="same-origin",s}function r(t){if(t.ep)return;t.ep=!0;const s=a(t);fetch(t.href,s)}})();const i=e=>String(e).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;"),P=e=>String(e).padStart(2,"0"),G=e=>"0:"+P(Math.round(e.reel.duration));function C(e){return`<video controls playsinline preload="none" poster="${i(e.videoPoster||e.image)}" aria-label="${i(e.title)} gameplay" src="${i(e.video)}"></video>
+(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const t of document.querySelectorAll('link[rel="modulepreload"]'))r(t);new MutationObserver(t=>{for(const o of t)if(o.type==="childList")for(const c of o.addedNodes)c.tagName==="LINK"&&c.rel==="modulepreload"&&r(c)}).observe(document,{childList:!0,subtree:!0});function a(t){const o={};return t.integrity&&(o.integrity=t.integrity),t.referrerPolicy&&(o.referrerPolicy=t.referrerPolicy),t.crossOrigin==="use-credentials"?o.credentials="include":t.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(t){if(t.ep)return;t.ep=!0;const o=a(t);fetch(t.href,o)}})();const i=e=>String(e).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;"),P=e=>String(e).padStart(2,"0"),G=e=>"0:"+P(Math.round(e.reel.duration));function C(e){return`<video controls playsinline preload="none" poster="${i(e.videoPoster||e.image)}" aria-label="${i(e.title)} gameplay" src="${i(e.video)}"></video>
   <div class="meta"><span class="label">${i(e.status)} · ${G(e)}${e.audio?" · Sound":" · Silent"}</span><a href="./making/${e.id}/">Build notes <i class="diag" aria-hidden="true"></i></a></div>
   <h3>${i(e.title)}</h3><p>${i(e.summary)}</p>
-  <div class="actions">${e.url?`<a href="${i(e.url)}">${e.url.endsWith(".zip")?"Download for Windows ↓":"Play in browser"}</a>`:""}<a href="${e.video}">Open video <i class="diag" aria-hidden="true"></i></a></div>`}function $(e){const n=Array.isArray(e.detail)?e.detail:[e.detail],a=[e.url&&[e.url,e.url.endsWith(".zip")?"Windows download ↓":e.category==="Games"?"Play in browser":"Open project"],e.category==="Games"&&["./making/"+e.id+"/","Build notes"],e.sourceUrl&&[e.sourceUrl,"Source code"]].filter(Boolean);return`<h2 id="detail-title">${i(e.title)}</h2>
+  <div class="actions">${e.url?`<a href="${i(e.url)}">${e.url.endsWith(".zip")?"Download for Windows ↓":"Play in browser"}</a>`:""}<a href="${e.video}">Open video <i class="diag" aria-hidden="true"></i></a></div>`}function $(e){const n=Array.isArray(e.detail)?e.detail:[e.detail],a=[e.url&&[e.url,e.url.endsWith(".zip")?"Windows download ↓":e.category==="Games"?"Play in browser":"Open project"],["spectral","concrete-dreams","ember"].includes(e.id)&&["./projects/ember/?piece=sundown","Follow Sundown"],e.category==="Games"&&["./making/"+e.id+"/","Build notes"],e.sourceUrl&&[e.sourceUrl,"Source code"]].filter(Boolean);return`<h2 id="detail-title">${i(e.title)}</h2>
    <div class="label">${i([e.status,...e.tags].join(" · "))}</div>
    <div class="actions">${a.map(([r,t])=>`<a href="${i(r)}">${t}</a>`).join("")}</div>
    ${e.video?C(e).split("</video>")[0]+"</video>":e.image?`<img src="${i(e.image)}" alt="${i(e.title)} preview">`:""}
@@ -425,7 +425,7 @@
       "Interactive story"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "In The Body, drag the slider from the Roman sculpture to Botticelli’s Venus. Follow the bend of the free knee and the angle of the shoulders as the medium changes.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -435,7 +435,7 @@
     "id": "ember",
     "title": "Ember",
     "category": "Creative",
-    "summary": "A score you can follow by watching each part catch fire as it sounds.",
+    "summary": "Follow the viola line in two blues scores. Each note lights up as it sounds, alongside the current bar and chord.",
     "status": "Live demo",
     "url": "./projects/ember/",
     "downloadUrl": "",
@@ -446,7 +446,10 @@
       "Web Audio"
     ],
     "featured": false,
-    "detail": "Sundown uses my original score with a generated band arrangement. Ember is a procedurally composed companion piece. Both drive a visual score in the browser.",
+    "detail": [
+      "Sundown uses my original score with a generated band arrangement. Ember is a procedurally composed companion piece.",
+      "Switch pieces at the top of the screen. In Sundown, jump to Tempo primo at bar 61. The measure display follows the change from 63 to 60 beats per minute."
+    ],
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -488,7 +491,7 @@
       "Vite"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "A pianist’s website has to accommodate two very different reading speeds. You can go straight to a performance or settle in with an essay.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -509,7 +512,7 @@
       "Studio website"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Watch the outline of the central figure as the page changes sections. Its movement connects the opening image to the studio’s work.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -555,7 +558,7 @@
       "Three.js"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Street maps give each building a footprint. The model lifts those outlines into a streetscape that you can explore from above.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -576,7 +579,7 @@
       "Spatial interaction"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "The near columns move across the frame faster than the far ones. Try pointer mode to see the effect without enabling your camera.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -597,7 +600,7 @@
       "Knowledge graph"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Place two related records beside each other, then follow their connections. Each line marks a relationship worth investigating.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -618,7 +621,7 @@
       "Scroll experience"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Step inside, then scroll from the street to the stage. The record in the corner switches the music on and off.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -702,7 +705,7 @@
       "Studio website"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Follow a sample commission from the opening gallery to the project description. The businesses and brief are examples for the design study.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -723,7 +726,7 @@
       "Canvas"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Play Sundown and switch from Aurora to Rings during the same phrase. Each view draws a different pattern from the frequencies in the music. The included track works without screen sharing.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -733,7 +736,7 @@
     "id": "nocturne",
     "title": "Nocturne",
     "category": "Web",
-    "summary": "A fashion editorial with a sequence of full-screen transitions.",
+    "summary": "A five-part fashion study of silhouettes, reflections and a shifting strip of light.",
     "status": "Live demo",
     "url": "./projects/nocturne/",
     "downloadUrl": "",
@@ -744,7 +747,7 @@
       "Motion"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Five short movements follow a single change in lighting. Compare the narrow edge of light in the second movement with the reversal in the fourth.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -754,7 +757,7 @@
     "id": "blossom-and-blade",
     "title": "Blossom & Blade",
     "category": "Web",
-    "summary": "A virtual exhibition on samurai history and Japanese art.",
+    "summary": "A scrollable gallery of imagined film stills set in feudal Japan.",
     "status": "Live demo",
     "url": "./projects/blossom-and-blade/",
     "downloadUrl": "",
@@ -765,7 +768,7 @@
       "Motion"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Drag across the exhibition to move from dusk to rain to mist. Each scene pairs a still image with a short piece of writing.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -786,7 +789,7 @@
       "Website concept"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Try the program and video sections at phone width. The performance listings are illustrative. This is an independent design concept.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -796,7 +799,7 @@
     "id": "concrete-dreams",
     "title": "Concrete Dreams",
     "category": "Creative",
-    "summary": "Draw with a spray can on a changing wall. Each mark stays in place when the controls disappear.",
+    "summary": "A wall paints itself to music. Start with Sundown, then try a different track or let the wall run in silence.",
     "status": "Live demo",
     "url": "./projects/concrete-dreams/",
     "downloadUrl": "",
@@ -807,7 +810,7 @@
       "Canvas"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Start Sundown and listen for the lower instruments. A sudden rise in bass energy triggers extra marks. Tap the wall to hide the controls, then tap again to bring them back.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -828,7 +831,7 @@
       "React"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Switch between English and Spanish. The order of the services and the booking controls stays the same in both languages.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -849,11 +852,11 @@
       "Business website"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "The mobile layout puts hours, directions and calling within easy reach of someone already on the way to the shop.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   }
 ]
-`,I=JSON.parse(M),A=new Map(I.map(e=>[e.id,e])),o=e=>document.querySelector(e),h=e=>[...document.querySelectorAll(e)],l=o("#details"),d=o("#search"),j=o("#filters"),D=h(".row"),S=o(".more");let y="All",f=!1;function w(){const e=d.value.trim().toLowerCase().split(/\s+/);let n=0;for(const a of D){const r=A.get(a.dataset.id),t=[r.title,r.category,r.summary,...r.tags].join(" ").toLowerCase(),s=(y==="All"||r.category===y)&&e.every(c=>t.includes(c));s&&n++,a.hidden=!s||!f&&n>8}o("#counter").textContent=n+(n===1?" project":" projects"),S.hidden=f||n<=8,S.textContent="Show all "+n+" projects ↓",o("#empty").hidden=n!==0}for(const e of["All","Web","Apps","Creative","Games"]){const n=document.createElement("button");n.textContent={Web:"Websites",Apps:"Tools",Creative:"Visuals"}[e]||e,n.setAttribute("aria-pressed",String(e===y)),n.onclick=()=>{y=e,f=!1;for(const a of j.children)a.setAttribute("aria-pressed",String(a===n));w()},j.append(n)}o(".controls").hidden=!1;d.oninput=()=>{f=!1,w()};o("#clear").onclick=()=>{d.value="",j.firstChild.click(),d.focus()};S.onclick=()=>{f=!0,w(),h(".row:not([hidden])")[8]?.firstElementChild.focus({preventScroll:!0})};document.addEventListener("keydown",e=>{e.key==="/"&&e.target!==d&&!l.open&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.preventDefault(),d.focus(),d.select())});w();function x(){h("video").forEach(e=>e.pause()),o("#recording").hidden||U()}for(const e of h(".track"))e.onclick=n=>{if(n.metaKey||n.ctrlKey||n.shiftKey||n.altKey)return;n.preventDefault(),x();const a=A.get(e.dataset.video);h(".track").forEach(t=>t.removeAttribute("aria-current")),e.setAttribute("aria-current","true"),o("#screen").innerHTML=C(a);const r=o("#screen video");matchMedia("(max-width:760px)").matches&&r.scrollIntoView({block:"center"}),r.play().catch(()=>{})};const b=o("#listen"),g=o("#recording");function U(){const e=g.hidden;if(e){h("video").forEach(a=>a.pause());const n=document.createElement("iframe");n.src="https://www.youtube-nocookie.com/embed/issbFnuFc2g?autoplay=1&rel=0",n.title="Kenji Bunch, Blue Hour Duo",n.allow="autoplay; encrypted-media; fullscreen; picture-in-picture",n.allowFullscreen=!0,g.replaceChildren(n)}else g.replaceChildren();g.hidden=!e,b.setAttribute("aria-expanded",String(e)),b.querySelector(".playmark").textContent=e?"×":""}b.hidden=!1;b.onclick=U;o("#screen").addEventListener("play",()=>{g.hidden||U()},!0);let E,W="";function T(){const e=A.get(location.hash.split("#project=")[1]);if(!e){l.open&&l.close();return}x(),o("#detail-body").innerHTML=$(e),l.open||l.showModal(),l.scrollTop=0}document.addEventListener("click",e=>{const n=e.target.closest("[data-info]");!n||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||(e.preventDefault(),E=n,W=location.hash,history.pushState({note:!0},"",n.hash),T())});l.addEventListener("click",e=>{if(e.target!==l)return;const n=l.getBoundingClientRect();(e.clientX<n.left||e.clientX>n.right||e.clientY<n.top||e.clientY>n.bottom)&&l.close()});l.addEventListener("close",()=>{o("#detail-body").replaceChildren(),location.hash.startsWith("#project=")&&(history.state?.note?history.back():history.replaceState(null,"",location.pathname+location.search+(W||"#work"))),E?.focus({preventScroll:!0})});addEventListener("hashchange",T);T();const v=o("#motion"),k=matchMedia("(prefers-reduced-motion:reduce)");let u=!1;try{u=localStorage.getItem("ig-reduce")==="yes"}catch{}function L(){document.documentElement.classList.toggle("still",k.matches||u),v.hidden=k.matches,v.setAttribute("aria-pressed",String(u)),v.textContent=u?"Enable motion":"Reduce motion"}v.onclick=()=>{u=!u,L();try{localStorage.setItem("ig-reduce",u?"yes":"no")}catch{}};k.addEventListener("change",L);L();const p=o("#gardener");let m;p.addEventListener("click",async()=>{if(!p.classList.contains("playing")){p.classList.add("playing"),setTimeout(()=>p.classList.remove("playing"),1950);try{m??=new AudioContext,await m.resume(),[48,55,62,69].forEach((e,n)=>{const a=m.currentTime+n*.29;[1,.32,.21,.13,.06].forEach((r,t)=>{const s=m.createOscillator(),c=m.createGain();s.frequency.value=440*2**((e-69)/12)*(t+1),c.gain.setValueAtTime(0,a),c.gain.linearRampToValueAtTime(.115*r,a+.006),c.gain.exponentialRampToValueAtTime(1e-5,a+1.2/(1+t*.25)),s.connect(c).connect(m.destination),s.start(a),s.stop(a+1.22)})})}catch{p.title="The open strings of a viola"}}});
+`,I=JSON.parse(M),T=new Map(I.map(e=>[e.id,e])),s=e=>document.querySelector(e),m=e=>[...document.querySelectorAll(e)],l=s("#details"),d=s("#search"),j=s("#filters"),R=m(".row"),S=s(".more");let y="All",f=!1;function w(){const e=d.value.trim().toLowerCase().split(/\s+/);let n=0;for(const a of R){const r=T.get(a.dataset.id),t=[r.title,r.category,r.summary,...r.tags].join(" ").toLowerCase(),o=(y==="All"||r.category===y)&&e.every(c=>t.includes(c));o&&n++,a.hidden=!o||!f&&n>8}s("#counter").textContent=n+(n===1?" project":" projects"),S.hidden=f||n<=8,S.textContent="Show all "+n+" projects ↓",s("#empty").hidden=n!==0}for(const e of["All","Web","Apps","Creative","Games"]){const n=document.createElement("button");n.textContent={Web:"Websites",Apps:"Tools",Creative:"Visuals"}[e]||e,n.setAttribute("aria-pressed",String(e===y)),n.onclick=()=>{y=e,f=!1;for(const a of j.children)a.setAttribute("aria-pressed",String(a===n));w()},j.append(n)}s(".controls").hidden=!1;d.oninput=()=>{f=!1,w()};s("#clear").onclick=()=>{d.value="",j.firstChild.click(),d.focus()};S.onclick=()=>{f=!0,w(),m(".row:not([hidden])")[8]?.firstElementChild.focus({preventScroll:!0})};document.addEventListener("keydown",e=>{e.key==="/"&&e.target!==d&&!l.open&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.preventDefault(),d.focus(),d.select())});w();function x(){m("video").forEach(e=>e.pause()),s("#recording").hidden||A()}for(const e of m(".track"))e.onclick=n=>{if(n.metaKey||n.ctrlKey||n.shiftKey||n.altKey)return;n.preventDefault(),x();const a=T.get(e.dataset.video);m(".track").forEach(t=>t.removeAttribute("aria-current")),e.setAttribute("aria-current","true"),s("#screen").innerHTML=C(a);const r=s("#screen video");matchMedia("(max-width:760px)").matches&&r.scrollIntoView({block:"center"}),r.play().catch(()=>{})};const b=s("#listen"),g=s("#recording");function A(){const e=g.hidden;if(e){m("video").forEach(a=>a.pause());const n=document.createElement("iframe");n.src="https://www.youtube-nocookie.com/embed/issbFnuFc2g?autoplay=1&rel=0",n.title="Kenji Bunch, Blue Hour Duo",n.allow="autoplay; encrypted-media; fullscreen; picture-in-picture",n.allowFullscreen=!0,g.replaceChildren(n)}else g.replaceChildren();g.hidden=!e,b.setAttribute("aria-expanded",String(e)),b.querySelector(".playmark").textContent=e?"×":""}b.hidden=!1;b.onclick=A;s("#screen").addEventListener("play",()=>{g.hidden||A()},!0);let E,W="";function U(){const e=T.get(location.hash.split("#project=")[1]);if(!e){l.open&&l.close();return}x(),s("#detail-body").innerHTML=$(e),l.open||l.showModal(),l.scrollTop=0}document.addEventListener("click",e=>{const n=e.target.closest("[data-info]");!n||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||(e.preventDefault(),E=n,W=location.hash,history.pushState({note:!0},"",n.hash),U())});l.addEventListener("click",e=>{if(e.target!==l)return;const n=l.getBoundingClientRect();(e.clientX<n.left||e.clientX>n.right||e.clientY<n.top||e.clientY>n.bottom)&&l.close()});l.addEventListener("close",()=>{s("#detail-body").replaceChildren(),location.hash.startsWith("#project=")&&(history.state?.note?history.back():history.replaceState(null,"",location.pathname+location.search+(W||"#work"))),E?.focus({preventScroll:!0})});addEventListener("hashchange",U);U();const v=s("#motion"),k=matchMedia("(prefers-reduced-motion:reduce)");let u=!1;try{u=localStorage.getItem("ig-reduce")==="yes"}catch{}function L(){document.documentElement.classList.toggle("still",k.matches||u),v.hidden=k.matches,v.setAttribute("aria-pressed",String(u)),v.textContent=u?"Enable motion":"Reduce motion"}v.onclick=()=>{u=!u,L();try{localStorage.setItem("ig-reduce",u?"yes":"no")}catch{}};k.addEventListener("change",L);L();const p=s("#gardener");let h;p.addEventListener("click",async()=>{if(!p.classList.contains("playing")){p.classList.add("playing"),setTimeout(()=>p.classList.remove("playing"),1950);try{h??=new AudioContext,await h.resume(),[48,55,62,69].forEach((e,n)=>{const a=h.currentTime+n*.29;[1,.32,.21,.13,.06].forEach((r,t)=>{const o=h.createOscillator(),c=h.createGain();o.frequency.value=440*2**((e-69)/12)*(t+1),c.gain.setValueAtTime(0,a),c.gain.linearRampToValueAtTime(.115*r,a+.006),c.gain.exponentialRampToValueAtTime(1e-5,a+1.2/(1+t*.25)),o.connect(c).connect(h.destination),o.start(a),o.stop(a+1.22)})})}catch{p.title="The open strings of a viola"}}});

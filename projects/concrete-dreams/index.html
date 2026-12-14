@@ -89,9 +89,33 @@
   #go:active { transform: rotate(-2deg) translate(3px,3px); box-shadow: 2px 2px 0 #0c0a08; }
   #err { font-family: "Caveat", cursive; font-weight:600; color: #ff7a9a; font-size: 16px; min-height: 18px; max-width: 560px; }
   .skip { background: none; border: 0; font-family:"Caveat",cursive; font-weight:600; color:#9a9488; font-size:15px; cursor:pointer; text-decoration:underline; }
+#overlay{overflow-y:auto;justify-content:safe center;padding:20px 16px;box-sizing:border-box;gap:16px}
+ #overlay [hidden],button[hidden],audio[hidden]{display:none!important}
+ #overlay p,.sub{max-width:min(92vw,490px);text-align:center}
+ #music-demo,#silent,#use-tab,#back-menu{cursor:pointer;font:500 15px/1.35 system-ui,sans-serif}
+ #music-demo{padding:14px 26px;border-radius:40px;border:1px solid #97e8fb;background:#bff7ff;color:#102038}
+ #use-tab,#silent{padding:9px 12px;border:0;background:none;color:#ddf1ff;text-decoration:underline;text-underline-offset:5px;font-size:14px}
+ #back-menu{position:fixed;top:max(14px,env(safe-area-inset-top));left:15px;z-index:12;border-radius:23px;padding:10px 18px;color:white;background:#080815ca;border:1px solid #ffffff66;font-size:14px}
+ #music-demo:focus-visible,#back-menu:focus-visible,#overlay button:focus-visible,#hud button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #overlay a{font:14px system-ui,sans-serif;color:#ebdece;padding:10px;text-underline-offset:5px}
+ #err:empty{display:none}
+ #hud:focus-within{opacity:1;pointer-events:auto}
+ @media(max-height:480px){#overlay{gap:7px}#overlay h1{font-size:40px}}
+ @media(max-width:820px){#help,#fsBtn,.sep{display:none}#hud{bottom:22px;gap:4px}#hud button{padding:10px}#modeLabel{top:85px}#previewNotice{display:none}#np{bottom:98px;left:15px}#cover{width:80px;height:80px}#npTitle{font-size:22px}#npArtist{font-size:15px}#bar{width:155px}}
+ #music-demo{border:2px solid black;box-shadow:4px 4px 0 #000;border-radius:2px;transform:rotate(-2deg);background:#ffd60a;color:#120e0b;font-weight:700}#hud{inset:auto 24px 28px auto}#np{pointer-events:none}@media(max-width:820px){#hud{right:15px}}
 </style>
+
+<!-- portfolio metadata -->
+<meta name="description" content="A wall paints itself to music. Start with Sundown, then try a different track or let the wall run in silence.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:title" content="Concrete Dreams · Ian Gavilan">
+<meta property="og:description" content="A wall paints itself to music. Start with Sundown, then try a different track or let the wall run in silence.">
+<meta property="og:image" content="https://iangavilan31-dot.github.io/assets/project-concrete-dreams.png">
+<meta property="og:url" content="https://iangavilan31-dot.github.io/projects/concrete-dreams/">
+<meta property="og:type" content="website">
+<style>.return-ig{position:fixed!important;top:-200px!important;left:10px!important;z-index:2147483646!important;padding:12px 16px!important;background:#132c49!important;color:white!important;font:16px/1.5 system-ui,sans-serif!important;pointer-events:auto!important}.return-ig:focus{top:10px!important}</style>
 </head>
-<body class="hidecursor">
+<body><a href="/#project=concrete-dreams" class="return-ig">Return to Concrete Dreams notes</a>
   <canvas id="c"></canvas>
 
   <div id="leak" class="ov"></div>
@@ -111,20 +135,22 @@
   </div>
 
   <div id="hud">
-    <span class="gbtn" id="newWall">↻ new wall</span>
-    <span class="gbtn" id="hideBtn">hide ui</span>
-    <span class="gbtn" id="fsBtn">⛶ full</span>
+    <button type="button" class="gbtn" id="newWall">↻ new wall</button>
+    <button type="button" class="gbtn" id="hideBtn">hide ui</button>
+    <button type="button" class="gbtn" id="fsBtn">⛶ full</button>
   </div>
 
   <div id="overlay">
     <h1>CONCRETE<span>DREAMS</span></h1>
-    <p>A living graffiti wall that paints itself to your music. When the picker opens, choose
-       <b>Entire Screen</b> and tick <b>“Also share system audio”</b> so it can hear Spotify.</p>
-    <button type="button" id="go">▶ ENTER THE WALL</button>
-    <div id="err"></div>
-    <button type="button" class="skip" id="skip">or just watch it dream (no audio)</button>
+<p>Watch a wall paint itself to <b>Sundown</b>. The low notes trigger bursts of color. Tap the wall to hide or bring back the controls.</p>
+    <button type="button" id="music-demo">Play Sundown</button>
+    <div><button type="button" id="silent">Silent preview</button><button type="button" id="use-tab">Share tab audio</button></div>
+    <div id="err" role="status"></div>
+    <a href="../ember/?piece=sundown">Follow the score in Ember</a>
   </div>
-
+  <audio id="demo-track" src="../ember/assets/sundown.mp3" preload="none" hidden></audio>
+  <button type="button" id="back-menu" hidden>Stop &amp; return</button>
+  <script src="../../assets/visualizer-audio.js"></script>
 <script>
 (() => {
   const canvas = document.getElementById('c');
@@ -290,20 +316,8 @@
   // ---------------- audio ----------------
   let analyser=null, freq=null, started=false;
   let bass=0, level=0, treble=0, bassAvg=.001, beat=0, beatCd=0;
-  async function startAudio(){
-    errEl.textContent=''; let stream;
-    try { stream = await navigator.mediaDevices.getDisplayMedia({ video:{frameRate:1}, audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false} }); }
-    catch(e){ errEl.textContent='Share was blocked — click enter and allow it to hear your audio.'; return false; }
-    const a=stream.getAudioTracks();
-    if(!a.length){ stream.getTracks().forEach(t=>t.stop()); errEl.innerHTML='No audio came through. Pick <b>Entire Screen</b> + check <b>“Also share system audio.”</b>'; return false; }
-    stream.getVideoTracks().forEach(t=>t.stop());
-    const AC=window.AudioContext||window.webkitAudioContext, ac=new AC(); if(ac.state==='suspended') ac.resume();
-    const src=ac.createMediaStreamSource(new MediaStream(a));
-    analyser=ac.createAnalyser(); analyser.fftSize=2048; analyser.smoothingTimeConstant=.8; src.connect(analyser);
-    freq=new Uint8Array(analyser.frequencyBinCount);
-    a[0].addEventListener('ended',()=>{ started=false; analyser=null; npArtist.textContent='silent visual demo'; });
-    started=true; npArtist.textContent='live · system audio'; return true;
-  }
+  let playingScore=false;
+  const music=document.getElementById('demo-track')
   function readAudio(){
     if(!analyser){ // idle pulse
       const t=performance.now(); bass=(Math.sin(t*.0013)*.5+.5)*.4; level=.25+Math.sin(t*.0007)*.1; treble=.2; beat*=.9; return; }
@@ -329,7 +343,7 @@
   }
   function paintBlobMini(c,x,y,r,hex){ const g=c.createRadialGradient(x,y,0,x,y,r);
     g.addColorStop(0,withA(hex,.9)); g.addColorStop(1,withA(hex,0)); c.fillStyle=g; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
-  function newTrack(){ npTitle.textContent=pick(TITLES); npArtist.textContent=started ? 'live · system audio' : 'silent visual demo'; newCover(); barProg=0; }
+  function newTrack(){ npTitle.textContent=playingScore?'Sundown':pick(TITLES); npArtist.textContent=playingScore?'viola & band':started ? 'live · system audio' : 'silent visual demo'; newCover(); barProg=0; }
   let barProg=0;
 
   // ---------------- camera / render ----------------
@@ -390,7 +404,7 @@
     const lvl = analyser ? level : .2;
     eqBars.forEach((bEl,i)=>{ const v = analyser ? (freq[(i*4+2)]/255) : (Math.sin(t*4+i)*.5+.5)*.4;
       bEl.style.height = (12+v*88)+'%'; });
-    barProg = (barProg + 0.00007*(1+lvl)) % 1; barFill.style.width = (barProg*100).toFixed(1)+'%';
+    barProg = (barProg + 0.00007*(1+lvl)) % 1; barFill.style.width = ((playingScore && music.duration ? music.currentTime/music.duration : barProg)*100).toFixed(1)+'%';
 
     requestAnimationFrame(render);
   }
@@ -419,16 +433,17 @@
   requestAnimationFrame(render);
 
   // controls
-  document.getElementById('go').addEventListener('click', async ()=>{ if(await startAudio()) overlay.classList.add('gone'); });
-  document.getElementById('skip').addEventListener('click', ()=> {
-    overlay.classList.add('gone');
-    document.getElementById('npArtist').textContent = 'silent visual demo';
-  });
+  window.connectVisualizer({
+    connect(node){analyser=node; freq=new Uint8Array(node.frequencyBinCount)},
+    show(kind){started=kind!=='silent';playingScore=kind==='score';np.classList.remove('hide');newTrack()},
+    hide(){playingScore=started=false;analyser=null;hud.classList.add('hide');np.classList.add('hide')}
+  })
+  canvas.onclick=()=>{ if(overlay.inert) {np.classList.toggle('hide');hud.classList.toggle('hide')} }
   document.getElementById('newWall').addEventListener('click', ()=>{ buildWall(); paintCtx.clearRect(0,0,W,H); seedWall(34); spawnLiving(); newTrack(); });
   document.getElementById('fsBtn').addEventListener('click', toggleFs);
-  document.getElementById('hideBtn').addEventListener('click', ()=>{ np.classList.toggle('hide'); hud.classList.toggle('hide'); });
+  document.getElementById('hideBtn').addEventListener('click', event=>{event.currentTarget.blur();np.classList.toggle('hide');hud.classList.toggle('hide')});
   function toggleFs(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
-  window.addEventListener('keydown',e=>{ const k=e.key.toLowerCase();
+  window.addEventListener('keydown',e=>{ if(!overlay.inert)return;const k=e.key.toLowerCase();
     if(k==='f') toggleFs(); else if(k==='h'){ np.classList.toggle('hide'); hud.classList.toggle('hide'); }
     else if(k==='n'){ buildWall(); paintCtx.clearRect(0,0,W,H); seedWall(34); spawnLiving(); newTrack(); }
   });
