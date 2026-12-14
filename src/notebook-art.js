@@ -50,17 +50,3 @@ export const gardenerArt = `<svg class="gardener-art" viewBox="0 0 520 400" role
  <g class="water-drops" stroke="#a5cde9" stroke-width="1.4"><path class="drop drop-one" d="m319 225 2 5"/><path class="drop drop-two" d="m326 236 2 4"/><path class="drop drop-three" d="m333 249 2 5"/></g>
  <g class="garden-spark" stroke="#b1d6ee" stroke-width="1.1"><path class="draw-path" pathLength="1" d="m413 139 1-8m-5 5 8-1m-112 34 1-5m-4 3 6-1"/></g>
 </g></svg>`;
-
-export function svgElement(markup) {
- const t = document.createElement('template'); t.innerHTML = markup.trim(); return t.content.firstElementChild;
-}
-export function chalkIcon(category = 'Creative') {
- const paths = {
-  Games:'M13 22c-6-1-8 16-4 17 3 1 7-5 10-5h10c3 0 6 6 10 5 5-2 2-18-4-17-6-2-17-2-22 0z M15 26v7m-3-3h7 M32 27h.1m4 4h.1 M22 19q0-7 6-8',
-  Web:'M8 13q15-2 32 0v24q-17-2-32 0z M8 19h32 M12 16h.1m4 0h.1m4 0h.1 M20 24l-5 4 5 4m8-8 5 4-5 4',
-  Apps:'M15 8q9-2 18 0v32q-9 2-18 0z M15 13h18M15 35h18 M23 38h2 M21 22l-3 4 3 4m6-8 3 4-3 4',
-  Research:'M12 9q8-2 13 3 5-5 13-3v27q-8-2-13 3-5-5-13-3z M25 13v26 M16 17l5 1m8 0 5-1 M16 23l5 1m8 0 5-1',
-  Creative:'M12 35q-3-14 5-22l20 21q-11 8-25 1z M17 13l4-4 20 21-4 4 M12 29q5 0 6 6 M20 14l15 16 M30 9l1-5m4 10 5-1'
- };
- return svgElement(`<svg class="project-character chalk-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw-path" pathLength="1" d="${paths[category]||paths.Creative}"/></svg>`);
-}

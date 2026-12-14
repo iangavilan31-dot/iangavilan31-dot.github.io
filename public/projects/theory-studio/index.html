@@ -1,4 +1,44 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafafa"><meta name="description" content="Classical music theory tools for figured bass, counterpoint, intervals, scales and chords."><link rel="icon" type="image/svg+xml" href="/projects/theory-studio/favicon.svg"><link rel="preload" href="/projects/theory-studio/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><title>Theory Studio</title>  <script type="module" crossorigin src="/projects/theory-studio/assets/index-Uv52NFYO.js"></script>
   <link rel="stylesheet" crossorigin href="/projects/theory-studio/assets/index-D2ygOzKv.css">
-</head><body><div id="root"></div></body></html>
+</head><body><div id="root"></div><style>
+.welcome{display:flex;flex-direction:column}
+.welcome .intro{order:-3}
+.welcome .example-heading{order:-2}
+.welcome .examples{order:-1;gap:12px;border:none}
+.welcome .examples button{border:1px solid #b8c1cf;border-radius:8px;padding:20px 16px;background:#f0f5fc;color:#152f53;text-align:left;transition:background .2s}
+.welcome .examples button:hover{background:#dfebfa}
+.welcome .examples button strong{font-size:18px}
+.welcome .examples button small{color:#344d70}
+.welcome .examples button:after{content:'Open example';display:block;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+.welcome .example-heading button[disabled]{display:none}
+.welcome .scope-note{color:#444}
+.welcome .drop-zone{margin-top:20px}
+#jump-check{display:block;border:1px solid #9cabc1;background:#f0f5fc;color:#0b2950;padding:11px 16px;border-radius:6px;cursor:pointer;margin:12px 0}
+#jump-check:hover{background:#dae9fc}
+@media(max-width:550px){.welcome .examples{grid-template-columns:1fr}.welcome .examples button{padding:14px}.welcome .intro h1{font-size:24px}}
+</style>
+<script type="module">
+const root=document.querySelector('#root')
+function update(){
+ const intro=root.querySelector('.welcome .intro p')
+ if(intro&&intro.textContent.startsWith('Upload a photo'))intro.textContent='Try an example with editable notes, or transcribe a worksheet from a photo.'
+ const bar=root.querySelector('.solve-bar button')
+ const target=root.querySelector('.settings')
+ if(!target||!bar||root.querySelector('#jump-check'))return
+ const jump=document.createElement('button')
+ jump.id='jump-check';jump.type='button';jump.textContent='Jump to the check controls'
+ jump.onclick=()=>{const btn=root.querySelector('.solve-bar button');btn?.scrollIntoView({block:'center'});btn?.focus({preventScroll:true})}
+ target.after(jump)
+}
+new MutationObserver(update).observe(root,{childList:true,subtree:true});update()
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.solve-bar button'))return
+ const watch=new MutationObserver(()=>{
+  const answer=root.querySelector('.answer')
+  if(!answer)return
+  watch.disconnect();requestAnimationFrame(()=>answer.scrollIntoView({block:'start'}))
+ })
+ watch.observe(root,{childList:true,subtree:true});setTimeout(()=>watch.disconnect(),5000)
+})
+</script></body></html>

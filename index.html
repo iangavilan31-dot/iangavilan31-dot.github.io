@@ -1,45 +1,81 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142b49"><meta name="description" content="A few things I've made. Games, websites, and experiments by Ian Gavilan.">
-<meta property="og:title" content="Ian Gavilan — A few things I've made"><meta property="og:description" content="Games, websites, and experiments. A student portfolio by Ian Gavilan."><meta property="og:type" content="website">
-<title>Ian Gavilan — A few things I've made</title>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" as="font" type="font/ttf" crossorigin href="/assets/fonts/patrick-hand.ttf">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/nunito-latin.woff2">
-<link rel="stylesheet" href="/src/styles.css">
-<script>document.documentElement.classList.add('js','loaded');window.finishPortfolioLoader=()=>{document.documentElement.classList.remove('intro-running');document.documentElement.classList.add('loaded','notebook-ready');};window.portfolioFailOpen=setTimeout(window.finishPortfolioLoader,4500);</script>
-<script type="module" src="/src/main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122c4c">
+  <title>Ian Gavilan · Viola, software &amp; games</title>
+  <meta name="description" content="A violist’s portfolio of music software, interactive essays and games. Explore Off the Page, try Gradus and hear Ian Gavilan play Blue Hour Duo.">
+  <link rel="canonical" href="https://iangavilan31-dot.github.io/">
+  <meta property="og:title" content="Ian Gavilan · Selected work">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Music software, interactive essays and games by Ian Gavilan.">
+  <meta property="og:image" content="https://iangavilan31-dot.github.io/assets/project-off-the-page.jpg">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/projects/gradus/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/projects/gradus/assets/newsreader-latin-wght-italic-Bxi8ein9.woff2">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/main.js"></script>
 </head>
-<body>
-<a class="skip-link" href="#archive">Skip to all projects</a>
-<header class="site-header"><nav aria-label="Main navigation"><a href="#top" aria-current="location">home</a><a href="#about">about</a><a href="#work">projects</a><a href="#contact">contact <span aria-hidden="true">↗</span></a></nav></header>
-<div id="intro-stage" class="intro-stage" aria-hidden="true"><div class="opening-sketch"><svg viewBox="0 0 100 115" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path pathLength="1" d="M49 86q-6-20 2-51M49 62Q19 63 20 40q25-1 29 22M50 48q26 0 28-25-24 0-28 25"/><path pathLength="1" d="M17 91q34-6 66 0m-54 7h44"/></svg><p>opening the notebook<span class="opening-dots">…</span></p><div class="opening-rule"></div></div></div>
-<button id="skip-intro" class="intro-skip" type="button" hidden>skip intro ↗</button>
+<body id="top">
+<a class="skip" href="#work">Skip to projects</a>
+<header class="mast wrap">
+  <a href="#top" class="brand" aria-label="Ian Gavilan, home"><span class="monogram" aria-hidden="true">i<i>g</i></span><span>Portfolio &nbsp; / &nbsp; 2026</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#games">Games</a><a href="#about">About</a><a href="#archive">Index</a><a class="mail" href="#contact">Contact <span aria-hidden="true"><i class="diag down" aria-hidden="true"></i></span></a></nav>
+</header>
 <main>
-<section class="intro section-shell" id="top" aria-labelledby="hero-title">
- <div class="hero-layout"><div class="hero-copy"><p class="small-note hello-note">hello, i'm</p><h1 id="hero-title">ian gavilan</h1><svg class="name-underline" viewBox="0 0 320 18" fill="none" aria-hidden="true"><path pathLength="1" d="M5 9q83-6 155-2t151-3m-268 9q117-5 210-3"/></svg><p class="hero-description">Games, websites, and experiments.<br>A few things I’ve made, and a little about me.</p><a class="notebook-link hero-link" href="#work">take a look around <span aria-hidden="true">↘</span></a></div>
- <div class="garden-wrap"><button id="gardener" class="gardener" type="button" aria-label="Say hello to the alien gardener"></button><p class="garden-caption">a little room to grow.</p></div></div>
- <div class="hero-foot"><span class="page-note">01 / a work in progress, always</span><a href="#work" class="scroll-note">a few pages down <svg viewBox="0 0 18 33" fill="none" aria-hidden="true"><path pathLength="1" d="M8 1q5 13 0 28m-5-6 5 7 6-6"/></svg></a><span class="page-note hero-edition">ian's notebook</span></div>
-</section>
-<section class="work-section section-shell" id="work" aria-labelledby="work-title">
- <div class="section-heading reveal"><div><p class="eyebrow">02 / <span id="selected-count">15</span> selected pages</p><h2 id="work-title" data-type>a few things i've made.</h2></div><p class="section-aside">a few favorites,<br>in a different light.</p></div>
- <div id="featured-work" class="featured-work orbit-featured reveal" aria-label="Selected projects"></div>
- <div class="collection-links reveal"><a class="view-collection notebook-link" href="#archive">there's more in the notebook <span class="count-bracket">[<span data-count></span> projects]</span> <span aria-hidden="true">↗</span></a><button id="replay-intro" class="replay-intro" type="button">replay the little introduction ↺</button></div>
- <noscript><p class="noscript-message">Explore the project collection on <a href="https://github.com/iangavilan31-dot">my GitHub ↗</a>. Enable JavaScript to browse it here.</p></noscript>
-</section>
-<section class="about-section section-shell" id="about" aria-labelledby="about-title">
- <div class="about-layout reveal"><div class="about-heading"><p class="eyebrow">03 / in the margins</p><h2 id="about-title" data-type>a little about me.</h2><figure class="about-portrait"><div class="portrait-window"><img class="portrait-photo" src="/assets/ian-gavilan-beach.jpg" alt="Ian Gavilan at the beach" width="1206" height="2179" loading="lazy" decoding="async"></div><svg class="portrait-outline" viewBox="0 0 240 240" fill="none" aria-hidden="true"><path class="draw-path" pathLength="1" d="M120 7C183 5 234 56 233 120c2 63-50 115-113 113C57 236 5 184 7 120 5 57 57 5 120 7Z"/><path class="draw-path portrait-accent" pathLength="1" d="M34 190q15 24 44 33m132-166 7 13"/></svg></figure><p class="small-note about-annotation">usually one more idea<br>than i have tabs open.</p></div><div class="about-copy"><p class="about-lead">Hi, I’m Ian. A student who likes taking an idea a little too far.</p><p>Sometimes that turns into a game. Sometimes it’s a website, a music tool, or an experiment that started with “what if?” This is where all those things live.</p><p>I play viola, build across the web and game engines, and learn best by making something I can actually use.</p><div class="about-links"><a href="https://github.com/iangavilan31-dot" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="#music">a listening break ↓</a></div></div></div>
-</section>
-<section class="music-section section-shell reveal" id="music" aria-labelledby="music-title"><div class="music-heading"><p class="eyebrow">a note away from the keyboard</p><h2 id="music-title" data-type>a different kind of playing.</h2><p>I play viola, too.</p><button id="open-listening" class="viola-button" type="button" aria-expanded="false" aria-controls="listening-panel"><span id="music-viola" aria-hidden="true"></span><span>take a listening break <span aria-hidden="true">↗</span></span></button></div><div id="listening-panel" class="listening-panel" hidden><div class="listening-top"><p class="eyebrow">a recording</p><button id="close-listening" type="button" aria-label="Close listening panel">close ×</button></div><h3>Kenji Bunch,<br>Blue Hour Duo (2022)</h3><p class="recording-credit">From Ian Gavilan’s YouTube channel.</p><div class="music-player-shell"><div id="youtube-player"></div><p id="music-placeholder">A moment for music.<br>Press play when you’re ready.</p></div><div class="music-controls"><button id="music-play" type="button">Play recording ▷</button><button id="music-stop" type="button" disabled>Stop □</button><label>Volume<input id="music-volume" type="range" min="0" max="100" value="65" aria-label="Recording volume"></label></div><p id="music-status" role="status" aria-live="polite">No audio until you press play.</p><a class="recording-source" href="https://www.youtube.com/watch?v=issbFnuFc2g" target="_blank" rel="noopener noreferrer">Watch the original on YouTube ↗<span class="sr-only"> (opens in a new tab)</span></a></div><p class="music-aside small-note" id="music-aside">games. websites. notes on a page.<br>a few ways of making things.</p></section>
-<section class="archive-section section-shell" aria-labelledby="archive-title"><div class="archive" id="archive"><div class="archive-heading reveal"><div><p class="eyebrow">04 / the whole collection</p><h2 id="archive-title" data-type>all the little rabbit holes.</h2></div><button class="surprise-button" id="surprise-button" type="button" hidden>pick one for me <span aria-hidden="true">↝</span></button></div>
- <div class="archive-controls reveal"><div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="project-search" type="search" placeholder="find something…" autocomplete="off" aria-label="Search projects"><kbd aria-hidden="true">/</kbd></label></div>
- <div class="archive-meta"><p id="results-count" role="status" aria-live="polite">Gathering the collection…</p><label class="live-filter"><input type="checkbox" id="live-filter"><span>With a live link</span></label></div><div id="project-list" class="project-list"></div><div id="empty-state" class="empty-state" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34q-4-10 3-15m20 0q7 4 4 15M18 24h.1m12 0h.1m-11 8q5-4 10 0"/></svg><h3>No projects found.</h3><p>Try another word or give the filters a fresh start.</p><button class="round-button" id="clear-filters">Clear filters ↺</button></div><div class="archive-end"><button class="round-button" id="show-more" type="button" hidden>Show more projects ↓</button><p id="archive-end-note"></p></div>
-</div></section>
-<section class="contact-section section-shell reveal" id="contact" aria-labelledby="contact-title"><p class="eyebrow">05 / leave a note</p><h2 id="contact-title" data-type>something on your mind?</h2><p>I'd love to hear it.</p><a class="contact-email" href="mailto:iangavilan31@gmail.com">iangavilan31@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-actions"><button class="copy-email" id="copy-email" type="button">Copy email address <span aria-hidden="true">⧉</span></button><a href="https://github.com/iangavilan31-dot" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><span id="copy-status" class="sr-only" aria-live="polite"></span><svg class="contact-flower" viewBox="0 0 100 130" fill="none" aria-hidden="true"><path class="draw-path" pathLength="1" d="M51 118Q36 89 51 50m-4 43q-25-2-24-25 23 0 24 25m1-9q24 0 27-25-23 3-27 25M51 50c-30 9-30-10-11-14-21-14-7-29 8-11 1-27 22-24 17-2 23-12 30 8 8 14 26 8 17 27-3 17-5 23-22 23-19-4z"/><circle class="draw-path" pathLength="1" cx="56" cy="39" r="7"/></svg></section>
+  <section class="intro wrap" aria-labelledby="name">
+    <div>
+      <h1 id="name">Ian <i>Gavilan</i></h1>
+      <p>I play viola at Juilliard Pre-College. I make tools for musicians, interactive essays and games.</p>
+      <div class="start"><a href="#work">Explore my work <span>↓</span></a><a href="#music" class="listen"><svg viewBox="0 0 25 19" width="23" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8v4m4-8v11m4-13v15m4-11v7m4-9v11m4-7v3"/></svg>Hear me play</a></div>
+    </div>
+    <button type="button" id="gardener" aria-label="Play four plucked notes" title="Play the open strings of a viola"><!-- garden --><span class="hand">C &nbsp; G &nbsp; D &nbsp; A</span></button>
+  </section>
+  <section id="work" class="wrap section">
+    <div class="heading"><h2>Selected <i>work</i></h2><a href="#archive">Project index &nbsp; <i class="diag down" aria-hidden="true"></i></a></div>
+    <div class="grid"><!-- projects --></div>
+  </section>
+  <section id="games" class="section wrap">
+    <div class="heading"><h2>Game <i>footage</i></h2><span class="label">Gameplay recordings</span></div>
+    <div class="screening">
+      <div id="screen"><!-- first-game --></div>
+      <div id="playlist" aria-label="Select a gameplay recording" role="group"><!-- playlist --></div>
+    </div>
+    <noscript><p>Use the game titles to open individual recordings.</p></noscript>
+  </section>
+  <section id="about" class="section wrap">
+    <div class="heading"><h2>About <i>me</i></h2><span class="label">Viola &amp; writing</span></div>
+    <div class="bio">
+      <div class="portrait"><img src="/assets/ian-gavilan-beach.jpg" loading="lazy" width="1206" height="2179" alt="Ian Gavilan on the beach"></div>
+      <div class="bio-copy">
+        <p class="lead">When a run sounds uneven, I want to know which note came in early.</p>
+        <p>That’s the sort of question I work on in Gradus. I can slow a passage down, look at the timing of each attack and try it again. Off the Page asks a different question I have as a classical player. How much of the music in front of me used to be made up on the spot?</p>
+        <div class="credits">
+          <a href="https://youngarts.org/blog/winner/ian-gavilan/">YoungArts <span>Classical Music · Viola <i class="diag" aria-hidden="true"></i></span></a>
+          <a href="https://www.carnegiehall.org/Education/Programs/National-Youth-Ensembles/NYO2/Orchestra-Roster">Carnegie Hall’s NYO2 <span>Viola · 2026 <i class="diag" aria-hidden="true"></i></span></a>
+          <a href="https://d-etoday.org/blog/2026/04/17/2026-scholastic-art-writing-award-recipients/">Scholastic National Silver Medal <span>Critical Essay · 2026 <i class="diag" aria-hidden="true"></i></span></a>
+        </div>
+        <div id="music">
+          <button id="listen" type="button" aria-controls="recording" aria-expanded="false" hidden><span class="playmark" aria-hidden="true"></span><span><strong>Blue Hour Duo</strong><small>Kenji Bunch · Performance</small></span></button>
+          <a class="original" href="https://www.youtube.com/watch?v=issbFnuFc2g" target="_blank" rel="noopener noreferrer">Watch on YouTube <i class="diag" aria-hidden="true"></i></a>
+          <div id="recording" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="archive" class="section wrap">
+    <div class="heading"><h2>Project <i>index</i></h2><span class="label" id="counter" role="status"><!-- total --></span></div>
+    <div class="controls" hidden><div id="filters" role="group" aria-label="Filter projects"></div><label class="search"><span class="sr">Search projects</span><input type="search" id="search" placeholder="Search projects" autocomplete="off"><kbd>/</kbd></label></div>
+    <div id="rows"><!-- rows --></div>
+    <p id="empty" hidden>No matching projects. <button id="clear">Clear filters</button></p>
+    <button type="button" class="more" hidden>Show all projects ↓</button>
+  </section>
 </main>
-<footer class="site-footer section-shell"><p>Ian Gavilan © <span id="footer-year">2026</span></p><span class="small-note">always making something.</span><button id="motion-toggle" type="button" aria-pressed="false" aria-label="Reduce animations">motion: on</button><a href="#top">back to top ↑</a></footer>
-<dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-top"><span id="dialog-eyebrow"></span><button id="close-dialog" class="close-dialog" type="button" aria-label="Close project details">close / esc <span aria-hidden="true">×</span></button></div><div id="dialog-image" class="dialog-image"></div><div id="dialog-reel" class="dialog-reel" hidden></div><div class="dialog-content"><div class="dialog-title-row"><div id="dialog-mascot" aria-hidden="true"></div><h2 id="dialog-title"></h2><span id="dialog-status" class="status"></span></div><p id="dialog-summary" class="dialog-summary"></p><div id="dialog-detail" class="dialog-detail"></div><ul id="dialog-tags" class="dialog-tags" aria-label="Project technologies"></ul><div id="dialog-links" class="dialog-links"></div></div></div></dialog>
-<div id="hover-preview" class="hover-preview" aria-hidden="true"><img src="" alt=""><span>take a closer look ↗</span></div>
+<footer id="contact" class="wrap">
+ <span class="label">Get in touch</span>
+ <a class="email" href="mailto:iangavilan31@gmail.com">iangavilan31@gmail.com <span><i class="diag" aria-hidden="true"></i></span></a>
+ <div class="foot"><span>© Ian Gavilan 2026</span><button type="button" id="motion" aria-pressed="false" hidden>Reduce motion</button><a href="#top">Back to top ↑</a></div>
+</footer>
+<dialog id="details" aria-labelledby="detail-title"><form method="dialog"><span class="label">Project notes</span><button value="close" autofocus>Close ×</button></form><div id="detail-body"></div></dialog>
 </body></html>

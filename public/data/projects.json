@@ -1,9 +1,86 @@
 [
   {
+    "id": "off-the-page",
+    "title": "Off the Page",
+    "category": "Web",
+    "summary": "What happened to improvisation in classical music? Follow a thread from Bach’s fugue at the Prussian court to a solo by John Coltrane.",
+    "status": "Live demo",
+    "url": "./projects/off-the-page/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/off-the-page",
+    "image": "./assets/project-off-the-page.jpg",
+    "tags": [
+      "GSAP",
+      "Audio",
+      "Music history"
+    ],
+    "featured": true,
+    "detail": [
+      "I paired portraits with short recordings and put the historical details on flip cards. You can listen to a passage before reading the argument about it.",
+      "Open the chapter list and jump from Bach to Louis Armstrong. Each recording starts on request."
+    ],
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null,
+    "discipline": "Interactive essay",
+    "hover": "./assets/off-the-page-bach.webp"
+  },
+  {
+    "id": "afterimage",
+    "title": "Afterimage",
+    "category": "Creative",
+    "summary": "Drag a marble head apart, then see how the same movement changes a field of type.",
+    "status": "Live demo",
+    "url": "./projects/afterimage/",
+    "downloadUrl": "",
+    "sourceUrl": "",
+    "image": "./assets/project-afterimage.png",
+    "tags": [
+      "Canvas",
+      "Interactive art"
+    ],
+    "featured": true,
+    "detail": [
+      "The archive room breaks a portrait into small pieces. Each piece has a place to return to, so a visitor can take the image apart repeatedly. The other rooms use sound and movement.",
+      "Try Collage and Type on the same portrait. Shift and the arrow keys move between rooms."
+    ],
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null,
+    "discipline": "Digital exhibition"
+  },
+  {
+    "id": "gradus",
+    "title": "Gradus",
+    "category": "Apps",
+    "summary": "A practice tool for viola. It checks whether I played the right note, how far it was from pitch and when I came in.",
+    "status": "Live demo",
+    "url": "./projects/gradus/",
+    "downloadUrl": "",
+    "sourceUrl": "",
+    "image": "./assets/project-gradus-test.webp",
+    "tags": [
+      "Music",
+      "Pitch detection"
+    ],
+    "featured": true,
+    "detail": [
+      "A scale can sound uneven for several reasons. Gradus tracks pitch with the YIN algorithm, detects attacks, then aligns played notes with the written passage. This keeps one missed note from throwing off the rest of the comparison.",
+      "Try the eight-note pitch test without a microphone. Then change the tuning reference or build a tempo ladder for your own passage."
+    ],
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null,
+    "discipline": "Audio engineering"
+  },
+  {
     "id": "the-red-archive",
     "title": "The Red Archive",
     "category": "Web",
-    "summary": "A walk through the ideas that shape what we believe. Part digital museum, part evidence board.",
+    "summary": "What makes a claim convincing? Search a collection of clippings on philosophy, myth and rumor, then test a claim against its sources.",
     "status": "Live demo",
     "url": "https://iangavilan31-dot.github.io/the-red-archive/",
     "downloadUrl": "",
@@ -14,17 +91,114 @@
       "TypeScript"
     ],
     "featured": true,
-    "detail": "A walk through the ideas that shape what we believe. Part digital museum, part evidence board.",
+    "detail": [
+      "Each clipping distinguishes the historical record from an interpretation or disputed attribution. The search covers the text, the quotations and their sources.",
+      "Search for Jung, then filter by Documented. In The Rumor, pin evidence to see how the case changes."
+    ],
     "mascot": "./assets/mascot-archive.png",
     "mascotSheet": "./assets/mascot-archive-sheet.png",
     "video": "",
-    "comparison": null
+    "comparison": null,
+    "discipline": "Interactive museum"
+  },
+  {
+    "id": "icarvs",
+    "title": "ICARVS",
+    "category": "Creative",
+    "summary": "A single figure changes from flesh to marble to wire. The sun stays put as the wings break into points.",
+    "status": "Live demo",
+    "url": "./projects/icarvs/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/icarvs",
+    "image": "./assets/project-icarvs.png",
+    "tags": [
+      "Three.js",
+      "Vertex shaders",
+      "Particles"
+    ],
+    "featured": true,
+    "detail": [
+      "The renderer samples four image plates on a shared grid. The same particles change color and depth through each transition, so the outlines of individual feathers survive the change in material.",
+      "Scroll slowly or step through the five states with the arrow keys."
+    ],
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null,
+    "discipline": "WebGL study"
+  },
+  {
+    "id": "theory-studio",
+    "title": "Theory Studio",
+    "category": "Apps",
+    "summary": "One bass line can support several harmonizations. Compare the voices and trace a rule violation to the notes that caused it.",
+    "status": "Live demo",
+    "url": "./projects/theory-studio/",
+    "downloadUrl": "",
+    "sourceUrl": "",
+    "image": "./assets/project-theory-studio.jpg",
+    "tags": [
+      "Music notation",
+      "TypeScript",
+      "Voice leading"
+    ],
+    "featured": true,
+    "detail": [
+      "The score editor keeps each pitch, figure and duration editable. You can test how changing an inversion affects the four parts, then compare different rules for the same passage.",
+      "Choose Figured bass, then Realize & check. Compare the eight solutions for the example in C major. Photo entry is manual in the browser."
+    ],
+    "mascot": "./assets/mascot-music.png",
+    "mascotSheet": "./assets/mascot-music-sheet.png",
+    "video": "",
+    "comparison": null,
+    "discipline": "Music software"
+  },
+  {
+    "id": "mudwater-shift",
+    "title": "Mudwater Shift",
+    "category": "Games",
+    "status": "In development",
+    "url": "",
+    "downloadUrl": "",
+    "sourceUrl": "",
+    "image": "./assets/reel-posters/mudwater.jpg",
+    "videoPoster": "./assets/reel-posters/mudwater.jpg",
+    "tags": [
+      "Godot",
+      "Co-op",
+      "First person"
+    ],
+    "video": "./assets/videos/reels/mudwater.mp4",
+    "audio": true,
+    "reel": {
+      "duration": 17.9,
+      "chapters": [
+        {
+          "time": 0,
+          "title": "The cast",
+          "description": "A lantern lights the boat as the line goes out across the channel."
+        },
+        {
+          "time": 7.7,
+          "title": "First breach",
+          "description": "An animal breaks the surface beyond the bow."
+        },
+        {
+          "time": 12.1,
+          "title": "The net",
+          "description": "The view swings toward the crew. The animal resurfaces beside the net."
+        }
+      ]
+    },
+    "summary": "A fishing game in development. Watch for the splash beyond the bow, then look beside the net.",
+    "featured": false,
+    "detail": ""
   },
   {
     "id": "impossible-lab",
     "title": "Impossible Lab",
     "category": "Games",
-    "summary": "Four strange worlds. Turn channels, tune a colony, grow a garden, and survive a moving relay.",
+    "summary": "Carry discoveries between four linked worlds. A device that works in one room can change the rules in another.",
     "status": "Live demo",
     "url": "./projects/impossible-lab/",
     "downloadUrl": "",
@@ -34,14 +208,8 @@
       "WebGL",
       "Puzzle game"
     ],
-    "featured": true,
-    "detail": {
-      "Idea": "A laboratory where each world follows a different rule, and discoveries can be combined across worlds.",
-      "Work": "A first-person browser game with four worlds, a journal, local saves and an ending. Its field campaign adds three transfer plates, three linked colonies, three water gardens, a six-seal relay and three physical hybrid proofs. The creatures use original procedural geometry and articulated rigs in Three.js; the interface uses React.",
-      "Try": "Collect the four cores, finish each field instrument, and test three hybrids in the rooms. Bring seven field records and your discoveries to the reactor.",
-      "Development": "The field campaign builds on the creature, camera, collision and type work. Rotating channels carry a visible print; shared notes change a swimming colony; six conserved drops grow three gardens. The relay uses timed jumps and pulses. Old saves keep their earlier ending, and new games use the expanded campaign. A later visual pass adds rounded structural geometry, material-specific roughness, clear glass highlights and a warm key with a cool rim. The four wings retain their own rendering styles.",
-      "Takeaway": "Using the same clock for poses, hazards and actions made the rules visible in the world. Real play recordings show those changes across all four rooms."
-    },
+    "featured": false,
+    "detail": "",
     "mascot": "./assets/mascot-frog.png",
     "mascotSheet": "./assets/mascot-frog-sheet.png",
     "video": "./assets/videos/reels/impossible-lab-material-reel.mp4",
@@ -85,413 +253,10 @@
     }
   },
   {
-    "id": "sable-seas",
-    "title": "Sable Seas",
-    "category": "Games",
-    "summary": "A pirate sandbox across nine islands, with sailing, cannon battles, and room for a crew.",
-    "status": "Live demo",
-    "url": "./projects/sable-seas/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-sable-seas.jpg",
-    "tags": [
-      "Three.js",
-      "Pirate sandbox"
-    ],
-    "featured": false,
-    "detail": "A pirate sandbox across nine islands, with sailing, cannon battles, and room for a crew.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "ink-out",
-    "title": "INK/OUT",
-    "category": "Games",
-    "summary": "A comic-book rooftop heist in three dimensions, with a city to cross and a job to pull off.",
-    "status": "Live demo",
-    "url": "./projects/ink-out/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-ink-out.jpg",
-    "tags": [
-      "Three.js",
-      "Action game"
-    ],
-    "featured": false,
-    "detail": "A comic-book rooftop heist in three dimensions, with a city to cross and a job to pull off.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "afterlives",
-    "title": "Afterlives",
-    "category": "Creative",
-    "summary": "An interactive journey through Renaissance history, told through places, choices, and encounters.",
-    "status": "Live demo",
-    "url": "./projects/afterlives/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-afterlives.jpg",
-    "tags": [
-      "History",
-      "Interactive story"
-    ],
-    "featured": false,
-    "detail": "An interactive journey through Renaissance history, told through places, choices, and encounters.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "afterimage",
-    "title": "Afterimage",
-    "category": "Creative",
-    "summary": "Three rooms. A sculpture coming apart, a sound-reactive figure, and a knight walking toward the light.",
-    "status": "Live demo",
-    "url": "./projects/afterimage/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-afterimage.png",
-    "tags": [
-      "Canvas",
-      "Interactive art"
-    ],
-    "featured": true,
-    "detail": "Three rooms. A sculpture coming apart, a sound-reactive figure, and a knight walking toward the light.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "theory-studio",
-    "title": "Theory Studio",
-    "category": "Apps",
-    "summary": "A music workspace for harmony, counterpoint, figured bass, and the details between the notes.",
-    "status": "Live demo",
-    "url": "./projects/theory-studio/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-theory-studio.jpg",
-    "tags": [
-      "Music",
-      "Notation",
-      "TypeScript"
-    ],
-    "featured": true,
-    "detail": {
-      "Idea": "Make the relationships between notes visible while working through harmony and counterpoint.",
-      "Work": "A music workspace with score notation, figured-bass realization, candidate comparisons and individual rule checks.",
-      "Try": "Open a built-in figured-bass exercise, review its pitches, then realize and check the voices.",
-      "Development": "The public browser edition keeps the usable theory and manual-transcription workflow. Automatic recognition and MusicXML import belong to the desktop edition and are identified in the interface.",
-      "Takeaway": "A useful music tool needs to explain individual checks and preserve review decisions, rather than presenting an unexplained pass or fail."
-    },
-    "mascot": "./assets/mascot-music.png",
-    "mascotSheet": "./assets/mascot-music-sheet.png",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "neighbor-ready",
-    "title": "NeighborReady",
-    "category": "Apps",
-    "summary": "An emergency preparation plan built around a household’s actual needs, with practice exercises and an offline copy.",
-    "status": "Live demo",
-    "url": "./projects/neighbor-ready/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-neighbor-ready.jpg",
-    "tags": [
-      "Offline",
-      "PWA",
-      "English / Spanish"
-    ],
-    "featured": true,
-    "detail": {
-      "Idea": "Turn a household's needs into a preparation plan that can be practiced and kept offline.",
-      "Work": "A bilingual student app with household planning, practice exercises and an offline copy.",
-      "Try": "Use sample household information, build a plan and explore the practice workflow.",
-      "Development": "The public exhibit includes the usable app and its offline behavior; 48 tests cover the implemented planning and state logic.",
-      "Context": "A student preparation prototype, not live emergency alerts or a certified safety assessment."
-    },
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "off-the-page",
-    "title": "Off the Page",
-    "category": "Web",
-    "summary": "A scroll through the unruly history of musical improvisation, from Bach to the present.",
-    "status": "Live demo",
-    "url": "./projects/off-the-page/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/off-the-page",
-    "image": "./assets/project-off-the-page.jpg",
-    "tags": [
-      "Music history",
-      "GSAP"
-    ],
-    "featured": true,
-    "detail": {
-      "Idea": "Explore musical improvisation as a living practice with a history, rather than an exception to the score.",
-      "Work": "A scroll-driven music-history website with an editorial layout and GSAP motion.",
-      "Try": "Follow the chronology and its musical examples from the earlier traditions to the present.",
-      "Development": "The site is packaged as a standalone exhibit with asset paths that work beneath the portfolio's project directory."
-    },
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "axiom",
-    "title": "Axiom",
-    "category": "Apps",
-    "summary": "A flyable chalkboard universe of mathematics, with connected topics and an SAT practice mode.",
-    "status": "Live demo",
-    "url": "./projects/axiom/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/axiom",
-    "image": "./assets/project-axiom.jpg",
-    "tags": [
-      "Learning",
-      "Canvas"
-    ],
-    "featured": false,
-    "detail": {
-      "Idea": "Make mathematics feel like a connected place to explore, with practice available beside the ideas.",
-      "Work": "A flyable chalkboard graph containing 335 topics, 69 mathematicians, 574 prerequisite links and 670 starter problems, plus a 28-skill SAT practice space.",
-      "Try": "Follow a prerequisite path, open a topic or mathematician, use the timeline, or practice a SAT skill.",
-      "Development": "A retained scene and bounded drawing caches replace repeated chalk rasterization. Distant camera flights prepare tiles incrementally; glows and paths remain live. SAT practice keeps a chosen goal, dated reviews, retries and local-day progress. Explanations and teaching scenes are still being expanded.",
-      "Takeaway": "Fast JavaScript alone does not guarantee smooth drawing. Reducing repeated GPU submissions fixed the pan-and-zoom bottleneck."
-    },
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "leah-gavilan",
-    "title": "Leah Gavilan",
-    "category": "Web",
-    "summary": "An artist’s portfolio with room for the photographs, performances, and writing to speak.",
-    "status": "Live demo",
-    "url": "https://leah-gavilan.pages.dev",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-leah-gavilan.jpg",
-    "tags": [
-      "Artist website",
-      "Vite"
-    ],
-    "featured": false,
-    "detail": "An artist’s portfolio with room for the photographs, performances, and writing to speak.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "gavika",
-    "title": "Gavika",
-    "category": "Web",
-    "summary": "A studio website told through a continuous film of particles and scroll-driven transitions.",
-    "status": "Live demo",
-    "url": "https://gavika.pages.dev",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-gavika.jpg",
-    "tags": [
-      "WebGL",
-      "Studio website"
-    ],
-    "featured": false,
-    "detail": "A studio website told through a continuous film of particles and scroll-driven transitions.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "main-street-barbershop",
-    "title": "Main Street",
-    "category": "Web",
-    "summary": "A barbershop website with a film-led opening, clear services, and bilingual navigation.",
-    "status": "Live demo",
-    "url": "./projects/main-street-barbershop/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/main-street-barbershop",
-    "image": "./assets/project-main-street-barbershop.jpg",
-    "tags": [
-      "Business website",
-      "React"
-    ],
-    "featured": false,
-    "detail": "A barbershop website with a film-led opening, clear services, and bilingual navigation.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "the-network",
-    "title": "The Network",
-    "category": "Apps",
-    "summary": "A visual research board connecting people, events, sources, and competing claims.",
-    "status": "Live demo",
-    "url": "https://iangavilan31-dot.github.io/the-network/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/the-network",
-    "image": "./assets/project-the-network.jpg",
-    "tags": [
-      "Research",
-      "Knowledge graph"
-    ],
-    "featured": false,
-    "detail": "A visual research board connecting people, events, sources, and competing claims.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "holo-atlas",
-    "title": "Spyglass",
-    "category": "Creative",
-    "summary": "A map experiment that lifts building footprints into rotating, three-dimensional models.",
-    "status": "Live demo",
-    "url": "https://iangavilan31-dot.github.io/holo-atlas/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/holo-atlas",
-    "image": "./assets/project-holo-atlas.jpg",
-    "tags": [
-      "Maps",
-      "Three.js"
-    ],
-    "featured": false,
-    "detail": "A map experiment that lifts building footprints into rotating, three-dimensional models.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "mirefall",
-    "title": "Mirefall",
-    "category": "Games",
-    "summary": "A flooded swamp, a colossal moth, and a third-person boss encounter made with procedural graphics.",
-    "status": "Live demo",
-    "url": "./projects/mirefall/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/mirefall",
-    "image": "./assets/project-mirefall.jpg",
-    "tags": [
-      "Three.js",
-      "Action game"
-    ],
-    "featured": false,
-    "detail": "A flooded swamp, a colossal moth, and a third-person boss encounter made with procedural graphics.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "nox",
-    "title": "NOX",
-    "category": "Games",
-    "summary": "A compact arena built around the rhythm of dashing, striking, and getting out of the way.",
-    "status": "Live demo",
-    "url": "https://iangavilan31-dot.github.io/nox/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-nox.jpg",
-    "tags": [
-      "Canvas",
-      "Action game"
-    ],
-    "featured": false,
-    "detail": "A compact arena built around the rhythm of dashing, striking, and getting out of the way.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "lumen",
-    "title": "Lumen",
-    "category": "Games",
-    "summary": "Guide the last light through a growing swarm. Collect embers and choose the next upgrade.",
-    "status": "Live demo",
-    "url": "https://iangavilan31-dot.github.io/lumen/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-lumen.jpg",
-    "tags": [
-      "Canvas",
-      "Survival game"
-    ],
-    "featured": false,
-    "detail": "Guide the last light through a growing swarm. Collect embers and choose the next upgrade.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "pocket-gods",
-    "title": "Pocket Gods",
-    "category": "Games",
-    "summary": "A small planetary adventure with a native campaign and local co-op systems.",
-    "status": "Native prototype",
-    "url": "./downloads/POCKET-GODS-Windows-Prototype.zip",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-pocket-gods.jpg",
-    "tags": [
-      "Godot",
-      "Windows"
-    ],
-    "featured": false,
-    "detail": "A small planetary adventure with a native campaign and local co-op systems. A native development project. The current work is a playable prototype or a focused slice, with further refinement in progress. Download the Windows prototype; extract the ZIP and run the executable.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "./assets/videos/reels/pocket-gods-reel.mp4",
-    "comparison": null,
-    "videoPoster": "./assets/reel-posters/pocket-gods-poster.jpg",
-    "reel": {
-      "duration": 10.67,
-      "chapters": [
-        {
-          "time": 0,
-          "title": "A tiny planetary system",
-          "description": "An astronaut boosts past Bloomhaven with Ember Mesa and Prismwild visible beyond."
-        },
-        {
-          "time": 2.9,
-          "title": "Crossing between worlds",
-          "description": "The camera follows the jetpack flight toward Prismwild while the speed indicator changes."
-        },
-        {
-          "time": 7.4,
-          "title": "Steering in flight",
-          "description": "The astronaut turns across the cloud-filled sky; the existing flight HUD stays visible."
-        }
-      ]
-    }
-  },
-  {
     "id": "croakdown-native",
     "title": "CRACKDOWN",
     "category": "Games",
-    "summary": "An isometric frog co-op roguelite with an evolving arena, enemies, and character motion.",
+    "summary": "Two frogs share a shrinking margin for error. Stay close enough to revive your partner between waves.",
     "status": "Native prototype",
     "url": "",
     "downloadUrl": "",
@@ -502,7 +267,7 @@
       "Co-op"
     ],
     "featured": false,
-    "detail": "An isometric frog co-op roguelite with an evolving arena, enemies, and character motion. A native development project. The current work is a playable prototype or a focused slice, with further refinement in progress.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "./assets/videos/reels/croakdown-native-reel.mp4",
@@ -530,31 +295,52 @@
     }
   },
   {
-    "id": "croakdown",
-    "title": "Croakdown — browser study",
+    "id": "pocket-gods",
+    "title": "Pocket Gods",
     "category": "Games",
-    "summary": "The earlier browser combat study: frog fighters, horde survival, and shared-screen co-op.",
-    "status": "Browser prototype",
-    "url": "",
+    "summary": "Jump between tiny planets and watch the horizon turn under your feet. The Windows prototype also supports local co-op.",
+    "status": "Native prototype",
+    "url": "./downloads/POCKET-GODS-Windows-Prototype.zip",
     "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/croakdown",
-    "image": "",
+    "sourceUrl": "",
+    "image": "./assets/project-pocket-gods.jpg",
     "tags": [
-      "Browser game",
-      "Co-op"
+      "Godot",
+      "Windows"
     ],
     "featured": false,
-    "detail": "The earlier browser combat study: frog fighters, horde survival, and shared-screen co-op. An earlier browser prototype. This entry preserves its development history; a public build is not currently linked.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
-    "video": "",
-    "comparison": null
+    "video": "./assets/videos/reels/pocket-gods-reel.mp4",
+    "comparison": null,
+    "videoPoster": "./assets/reel-posters/pocket-gods-poster.jpg",
+    "reel": {
+      "duration": 10.67,
+      "chapters": [
+        {
+          "time": 0,
+          "title": "A tiny planetary system",
+          "description": "An astronaut boosts past Bloomhaven with Ember Mesa and Prismwild visible beyond."
+        },
+        {
+          "time": 2.9,
+          "title": "Crossing between worlds",
+          "description": "The camera follows the jetpack flight toward Prismwild while the speed indicator changes."
+        },
+        {
+          "time": 7.4,
+          "title": "Steering in flight",
+          "description": "The astronaut turns across the cloud-filled sky; the existing flight HUD stays visible."
+        }
+      ]
+    }
   },
   {
     "id": "slime-rangers",
     "title": "Slime Rangers",
     "category": "Games",
-    "summary": "A cartoon expedition with a blaster, vacuum, scanner, co-op extraction, and a ship to return to.",
+    "summary": "Keep the coolant rig online while your crew collects slimes and gets back to the ship.",
     "status": "Native prototype",
     "url": "",
     "downloadUrl": "",
@@ -565,7 +351,7 @@
       "Exploration"
     ],
     "featured": false,
-    "detail": "A cartoon expedition with a blaster, vacuum, scanner, co-op extraction, and a ship to return to. A native development project. The current work is a playable prototype or a focused slice, with further refinement in progress.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "./assets/videos/reels/slime-rangers-reel.mp4",
@@ -593,126 +379,45 @@
     }
   },
   {
-    "id": "rift-warden",
-    "title": "Rift Warden",
-    "category": "Games",
-    "summary": "A pixel arena roguelite with shifting waves, weapon choices, and a fight to survive.",
+    "id": "axiom",
+    "title": "Axiom",
+    "category": "Apps",
+    "summary": "Explore a map of 335 math topics. Each connection shows where a prerequisite leads next.",
     "status": "Live demo",
-    "url": "./projects/rift-warden/",
+    "url": "./projects/axiom/",
     "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-rift-warden.jpg",
+    "sourceUrl": "https://github.com/iangavilan31-dot/axiom",
+    "image": "./assets/project-axiom.jpg",
     "tags": [
-      "Phaser",
-      "TypeScript"
+      "Learning",
+      "Canvas"
     ],
     "featured": false,
-    "detail": "A pixel arena roguelite with shifting waves, weapon choices, and a fight to survive.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "./assets/videos/reels/rift-warden-reel.mp4",
-    "comparison": null,
-    "videoPoster": "./assets/reel-posters/rift-warden-poster.jpg",
-    "reel": {
-      "duration": 8.37,
-      "chapters": [
-        {
-          "time": 0,
-          "title": "Arena under pressure",
-          "description": "The character moves through a dark circular arena with enemies and projectiles approaching."
-        },
-        {
-          "time": 2.8,
-          "title": "Build a streak",
-          "description": "Attacks connect while the kill-streak counter rises across the top of the screen."
-        },
-        {
-          "time": 6.0,
-          "title": "Keep moving",
-          "description": "The player shifts along the arena edge while the enemy wave continues."
-        }
-      ]
-    }
-  },
-  {
-    "id": "somnium",
-    "title": "Somnium",
-    "category": "Games",
-    "summary": "A painted, two-player journey through a dark fantasy world.",
-    "status": "Browser prototype",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/somnium",
-    "image": "./assets/project-somnium.png",
-    "tags": [
-      "Canvas",
-      "Co-op"
+    "detail": [
+      "A flyable chalkboard graph containing 335 topics, 69 mathematicians, 574 prerequisite links and 670 starter problems, plus a 28-skill SAT practice space.",
+      "Follow a prerequisite path, open a topic or mathematician, use the timeline, or practice a SAT skill."
     ],
-    "featured": false,
-    "detail": "A painted, two-player journey through a dark fantasy world. An earlier browser prototype. This entry preserves its development history; a public build is not currently linked.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "black-pilgrim",
-    "title": "Black Pilgrim",
-    "category": "Games",
-    "summary": "A lone knight follows moonlit roads toward a castle. An experiment in atmosphere and travel.",
-    "status": "Native prototype",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/black-pilgrim",
-    "image": "./assets/project-black-pilgrim.png",
-    "tags": [
-      "Godot",
-      "World design"
-    ],
-    "featured": false,
-    "detail": "A lone knight follows moonlit roads toward a castle. An experiment in atmosphere and travel. A native development project. The current work is a playable prototype or a focused slice, with further refinement in progress.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "cloudline-chaos",
-    "title": "Cloudline Chaos",
-    "category": "Games",
-    "summary": "A wingsuit extraction prototype with a bot crew and midair rescue mechanics.",
-    "status": "Native prototype",
-    "url": "",
+    "id": "afterlives",
+    "title": "Afterlives",
+    "category": "Creative",
+    "summary": "Compare Renaissance paintings, buildings and manuscripts with the ancient ideas their makers borrowed.",
+    "status": "Live demo",
+    "url": "./projects/afterlives/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "./assets/project-cloudline-chaos.png",
+    "image": "./assets/project-afterlives.jpg",
     "tags": [
-      "Godot",
-      "Prototype"
+      "History",
+      "Interactive story"
     ],
     "featured": false,
-    "detail": "A wingsuit extraction prototype with a bot crew and midair rescue mechanics. A native development project. The current work is a playable prototype or a focused slice, with further refinement in progress.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "nullbloom",
-    "title": "Nullbloom",
-    "category": "Games",
-    "summary": "A night-shift reclamation game in a drowned industrial city, with a hostile double that learns from the player.",
-    "status": "Native prototype",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-nullbloom.png",
-    "tags": [
-      "Godot",
-      "Action prototype"
-    ],
-    "featured": false,
-    "detail": "A night-shift reclamation game in a drowned industrial city, with a hostile double that learns from the player. A native development project. The current work is a playable prototype or a focused slice, with further refinement in progress.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -720,9 +425,9 @@
   },
   {
     "id": "ember",
-    "title": "Ember / Sundown",
+    "title": "Ember",
     "category": "Creative",
-    "summary": "Original sound, arranged instruments, and an animated score that burns as it plays.",
+    "summary": "A score you can follow by watching each part catch fire as it sounds.",
     "status": "Live demo",
     "url": "./projects/ember/",
     "downloadUrl": "",
@@ -740,411 +445,10 @@
     "comparison": null
   },
   {
-    "id": "beatforge",
-    "title": "Beatforge",
-    "category": "Web",
-    "summary": "A music-product website concept built around sound, rhythm, and a bold visual identity.",
-    "status": "Live demo",
-    "url": "./projects/beatforge/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-beatforge.png",
-    "tags": [
-      "Music",
-      "Website concept"
-    ],
-    "featured": false,
-    "detail": "A music-product website concept built around sound, rhythm, and a bold visual identity.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "spectral",
-    "title": "Spectral",
-    "category": "Creative",
-    "summary": "A full-screen visualizer that turns captured audio into auroras, nebulae, and rings.",
-    "status": "Live demo",
-    "url": "./projects/spectral/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-spectral.png",
-    "tags": [
-      "Audio reactive",
-      "Canvas"
-    ],
-    "featured": false,
-    "detail": "A full-screen visualizer that turns captured audio into auroras, nebulae, and rings.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "concrete-dreams",
-    "title": "Concrete Dreams",
-    "category": "Creative",
-    "summary": "An interactive graffiti wall for color, marks, and experiments that do not need a canvas frame.",
-    "status": "Live demo",
-    "url": "./projects/concrete-dreams/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-concrete-dreams.png",
-    "tags": [
-      "Interactive art",
-      "Canvas"
-    ],
-    "featured": false,
-    "detail": "An interactive graffiti wall for color, marks, and experiments that do not need a canvas frame.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "pane",
-    "title": "Pane",
-    "category": "Creative",
-    "summary": "A screen becomes a window. Virtual rooms shift with your head position or pointer.",
-    "status": "Live demo",
-    "url": "./projects/pane/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-pane.png",
-    "tags": [
-      "Three.js",
-      "Spatial interaction"
-    ],
-    "featured": false,
-    "detail": "A screen becomes a window. Virtual rooms shift with your head position or pointer.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "velour",
-    "title": "Velour",
-    "category": "Web",
-    "summary": "One night inside a jazz bar, unfolded through scrolling.",
-    "status": "Live demo",
-    "url": "./projects/velour/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-velour.png",
-    "tags": [
-      "Music",
-      "Scroll experience"
-    ],
-    "featured": false,
-    "detail": "One night inside a jazz bar, unfolded through scrolling.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "camp-hub",
-    "title": "Crescendo Hub",
-    "category": "Apps",
-    "summary": "A camp dashboard concept with separate spaces for students and staff, schedules, and sign-ups.",
-    "status": "Live demo",
-    "url": "./projects/camp-hub/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-camp-hub.png",
-    "tags": [
-      "Education",
-      "Interface prototype"
-    ],
-    "featured": false,
-    "detail": "A camp dashboard concept with separate spaces for students and staff, schedules, and sign-ups. A demonstration with sample data, not an official school service.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "corvus-site",
-    "title": "Corvus — The Aperture",
-    "category": "Web",
-    "summary": "A spatial product website built with real-time graphics and scroll choreography.",
-    "status": "Live demo",
-    "url": "./projects/corvus-site/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-corvus-site.png",
-    "tags": [
-      "Three.js",
-      "Product website"
-    ],
-    "featured": false,
-    "detail": "A spatial product website built with real-time graphics and scroll choreography.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "icarvs",
-    "title": "ICARVS",
-    "category": "Creative",
-    "summary": "A figure moves from photograph to marble, facets, wire, and particles.",
-    "status": "Live demo",
-    "url": "./projects/icarvs/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/icarvs",
-    "image": "./assets/project-icarvs.png",
-    "tags": [
-      "Three.js",
-      "Visual study"
-    ],
-    "featured": false,
-    "detail": "A figure moves from photograph to marble, facets, wire, and particles.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "mango",
-    "title": "Mango",
-    "category": "Creative",
-    "summary": "A browser-based visual experiment in color, motion, and interaction.",
-    "status": "Live demo",
-    "url": "./projects/mango/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-mango.png",
-    "tags": [
-      "TypeScript",
-      "Interactive experiment"
-    ],
-    "featured": false,
-    "detail": "A browser-based visual experiment in color, motion, and interaction.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "hundred-sites",
-    "title": "MAKE",
-    "category": "Creative",
-    "summary": "A generative collection of one hundred visual directions for website openings.",
-    "status": "Live demo",
-    "url": "./projects/hundred-sites/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-hundred-sites.png",
-    "tags": [
-      "Generative design",
-      "TypeScript"
-    ],
-    "featured": false,
-    "detail": "A generative collection of one hundred visual directions for website openings.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "spider-punk",
-    "title": "Spider-Punk",
-    "category": "Web",
-    "summary": "A punk-inspired web zine experiment in expressive type and visual attitude.",
-    "status": "Live demo",
-    "url": "./projects/spider-punk/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-spider-punk.png",
-    "tags": [
-      "Web experiment",
-      "TypeScript"
-    ],
-    "featured": false,
-    "detail": "A punk-inspired web zine experiment in expressive type and visual attitude.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "gradus",
-    "title": "Gradus",
-    "category": "Apps",
-    "summary": "A practice instrument that listens for pitch and timing, then keeps a local session log.",
-    "status": "Archived demo",
-    "url": "./projects/gradus/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-gradus.jpg",
-    "tags": [
-      "Music",
-      "Pitch detection"
-    ],
-    "featured": false,
-    "detail": "A practice instrument that listens for pitch and timing, then keeps a local session log. Development is paused; the working practice tool is preserved here.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "blossom-and-blade",
-    "title": "Blossom & Blade",
-    "category": "Web",
-    "summary": "A cinematic museum concept shaped around Japanese samurai history and imagery.",
-    "status": "Live demo",
-    "url": "./projects/blossom-and-blade/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/blossom-and-blade",
-    "image": "./assets/project-blossom-and-blade.jpg",
-    "tags": [
-      "Next.js",
-      "Motion"
-    ],
-    "featured": false,
-    "detail": "A cinematic museum concept shaped around Japanese samurai history and imagery.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "gavilan-hernandez-studio",
-    "title": "Forest Door",
-    "category": "Creative",
-    "summary": "A cinematic forest-door experiment exploring atmosphere and the transition into a three-dimensional scene.",
-    "status": "Live demo",
-    "url": "./projects/gavilan-hernandez-studio/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-gavilan-hernandez-studio.jpg",
-    "tags": [
-      "Next.js",
-      "Visual study"
-    ],
-    "featured": false,
-    "detail": "A cinematic forest-door experiment exploring atmosphere and the transition into a three-dimensional scene.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "umber",
-    "title": "Umber Studio",
-    "category": "Web",
-    "summary": "A restrained studio concept with a warm charcoal palette and a focus on the work.",
-    "status": "Live demo",
-    "url": "./projects/umber/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/umber",
-    "image": "./assets/project-umber.jpg",
-    "tags": [
-      "Next.js",
-      "Studio website"
-    ],
-    "featured": false,
-    "detail": "A restrained studio concept with a warm charcoal palette and a focus on the work.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "writers-mark",
-    "title": "The Writer’s Mark",
-    "category": "Web",
-    "summary": "A website and identity exploration for a writing-focused project.",
-    "status": "Live demo",
-    "url": "./projects/writers-mark/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-writers-mark.jpg",
-    "tags": [
-      "Next.js",
-      "Editorial design"
-    ],
-    "featured": false,
-    "detail": "A website and identity exploration for a writing-focused project. This exhibit shows the public design. Booking, payments, and account features are not connected in this preview.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "ethan-tajalle-conductor",
-    "title": "Ethan Tajalle — concept",
-    "category": "Web",
-    "summary": "An independent conductor-website design study with a video archive and sample program layouts.",
-    "status": "Live demo",
-    "url": "./projects/ethan-tajalle-conductor/",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/ethan-tajalle-conductor",
-    "image": "./assets/project-ethan-tajalle-conductor.jpg",
-    "tags": [
-      "Next.js",
-      "Website concept"
-    ],
-    "featured": false,
-    "detail": "An independent conductor-website design study with a video archive and sample program layouts. An independent design concept, not an official artist website or commissioned engagement. Program and calendar entries are samples.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "corvus",
-    "title": "Corvus",
-    "category": "Apps",
-    "summary": "A local desktop assistant with a second-monitor interface and a spatial view of its information.",
-    "status": "Local project",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/corvus",
-    "image": "",
-    "tags": [
-      "Python",
-      "React",
-      "Local models"
-    ],
-    "featured": false,
-    "detail": "A local desktop assistant with a second-monitor interface and a spatial view of its information. Built for a local workflow; an online demo is not currently available.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "astra-double",
-    "title": "ASTRA / Double",
-    "category": "Apps",
-    "summary": "A geometric digital twin in an architectural chamber, with local life logs, patterns, and memory.",
-    "status": "In development",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "",
-    "tags": [
-      "React",
-      "Three.js",
-      "SQLite"
-    ],
-    "featured": false,
-    "detail": "A geometric digital twin in an architectural chamber, with local life logs, patterns, and memory. An ongoing experiment. This entry documents the work so far; a public demo is not currently available.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
     "id": "tactus",
     "title": "Tactus",
     "category": "Apps",
-    "summary": "An orchestral excerpt research engine for identifying a passage and tracing its tempo evidence.",
+    "summary": "An orchestral excerpt search tool that uses the notes of a passage to track down tempo evidence.",
     "status": "Local project",
     "url": "",
     "downloadUrl": "",
@@ -1155,242 +459,263 @@
       "Music analysis"
     ],
     "featured": false,
-    "detail": "An orchestral excerpt research engine for identifying a passage and tracing its tempo evidence. Built for a local workflow; an online demo is not currently available.",
+    "detail": "Tactus runs locally. The repository includes setup instructions and the matching pipeline.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "hush-studio",
-    "title": "Hush Studio",
-    "category": "Apps",
-    "summary": "A local guitar-video editor for comparing and shaping reverb, tone, and delay.",
-    "status": "Local project",
-    "url": "",
+    "id": "leah-gavilan",
+    "title": "Leah Gavilan",
+    "category": "Web",
+    "summary": "A portfolio for Leah Gavilan’s piano performances, conducting and writing.",
+    "status": "Live demo",
+    "url": "https://leah-gavilan.pages.dev",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "",
+    "image": "./assets/project-leah-gavilan.jpg",
     "tags": [
-      "Audio",
-      "Video",
-      "Local tool"
+      "Artist website",
+      "Vite"
     ],
     "featured": false,
-    "detail": "A local guitar-video editor for comparing and shaping reverb, tone, and delay. Built for a local workflow; an online demo is not currently available.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "folio-lab",
-    "title": "Folio Lab",
-    "category": "Apps",
-    "summary": "A local research and writing instrument for evidence, drafts, revisions, and deadlines.",
-    "status": "In development",
-    "url": "",
+    "id": "gavika",
+    "title": "Gavika",
+    "category": "Web",
+    "summary": "A web design studio homepage built around a continuous particle sequence.",
+    "status": "Live demo",
+    "url": "https://gavika.pages.dev",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "",
+    "image": "./assets/project-gavika.jpg",
+    "tags": [
+      "WebGL",
+      "Studio website"
+    ],
+    "featured": false,
+    "detail": "",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "neighbor-ready",
+    "title": "NeighborReady",
+    "category": "Apps",
+    "summary": "Build a household emergency plan, practice it and keep a copy offline.",
+    "status": "Live demo",
+    "url": "./projects/neighbor-ready/",
+    "downloadUrl": "",
+    "sourceUrl": "",
+    "image": "./assets/project-neighbor-ready.jpg",
+    "tags": [
+      "Offline",
+      "PWA",
+      "English / Spanish"
+    ],
+    "featured": false,
+    "detail": [
+      "A bilingual student app with household planning, practice exercises and an offline copy.",
+      "Use sample household information, build a plan and explore the practice workflow."
+    ],
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "holo-atlas",
+    "title": "Spyglass",
+    "category": "Creative",
+    "summary": "Turn street maps into models by lifting individual building footprints into 3D.",
+    "status": "Live demo",
+    "url": "https://iangavilan31-dot.github.io/holo-atlas/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/holo-atlas",
+    "image": "./assets/project-holo-atlas.jpg",
+    "tags": [
+      "Maps",
+      "Three.js"
+    ],
+    "featured": false,
+    "detail": "",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "pane",
+    "title": "Pane",
+    "category": "Creative",
+    "summary": "Look around a virtual room by moving your head or dragging the pointer.",
+    "status": "Live demo",
+    "url": "./projects/pane/",
+    "downloadUrl": "",
+    "sourceUrl": "",
+    "image": "./assets/project-pane.png",
+    "tags": [
+      "Three.js",
+      "Spatial interaction"
+    ],
+    "featured": false,
+    "detail": "",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "the-network",
+    "title": "The Network",
+    "category": "Apps",
+    "summary": "Arrange people, documents and competing claims on an evidence board.",
+    "status": "Live demo",
+    "url": "https://iangavilan31-dot.github.io/the-network/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/the-network",
+    "image": "./assets/project-the-network.jpg",
     "tags": [
       "Research",
-      "Writing"
+      "Knowledge graph"
     ],
     "featured": false,
-    "detail": "A local research and writing instrument for evidence, drafts, revisions, and deadlines. An ongoing experiment. This entry documents the work so far; a public demo is not currently available.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "blue-hour-editor",
-    "title": "Blue Hour Editor",
-    "category": "Apps",
-    "summary": "A local workspace for reviewing musical intonation against a score.",
-    "status": "Local project",
-    "url": "",
+    "id": "velour",
+    "title": "Velour",
+    "category": "Web",
+    "summary": "A jazz club seen from the street, the bar and the stage as you scroll.",
+    "status": "Live demo",
+    "url": "./projects/velour/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "",
+    "image": "./assets/project-velour.png",
     "tags": [
       "Music",
-      "Local tool"
+      "Scroll experience"
     ],
     "featured": false,
-    "detail": "A local workspace for reviewing musical intonation against a score. Built for a local workflow; an online demo is not currently available.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "vox-studio",
-    "title": "Vox Studio",
-    "category": "Creative",
-    "summary": "A motion-documentary toolkit with an editing cockpit, reusable animation, and a media pipeline.",
-    "status": "Local project",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/vox-studio",
-    "image": "",
-    "tags": [
-      "Remotion",
-      "Python",
-      "FFmpeg"
-    ],
-    "featured": false,
-    "detail": "A motion-documentary toolkit with an editing cockpit, reusable animation, and a media pipeline. Built for a local workflow; an online demo is not currently available.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "fable-engine",
-    "title": "Fable Studio",
-    "category": "Creative",
-    "summary": "An animation production experiment combining characters, skeletal motion, scenes, and a score engine.",
-    "status": "Local project",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "",
-    "tags": [
-      "Animation",
-      "Rendering"
-    ],
-    "featured": false,
-    "detail": "An animation production experiment combining characters, skeletal motion, scenes, and a score engine. Built for a local workflow; an online demo is not currently available.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "opportunity-agent",
-    "title": "Web Machine",
-    "category": "Apps",
-    "summary": "A local business research and workflow application, with a visual map of its pipeline.",
-    "status": "Local project",
-    "url": "",
-    "downloadUrl": "",
-    "sourceUrl": "https://github.com/iangavilan31-dot/opportunity-agent",
-    "image": "",
-    "tags": [
-      "React",
-      "Python",
-      "SQLite"
-    ],
-    "featured": false,
-    "detail": "A local business research and workflow application, with a visual map of its pipeline. Built for a local workflow; an online demo is not currently available.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "drift-newtab",
-    "title": "Drift",
-    "category": "Apps",
-    "summary": "A custom browser new-tab extension: a small experiment in making the everyday screen feel personal.",
+    "id": "mirefall",
+    "title": "Mirefall",
+    "category": "Games",
+    "summary": "Follow a giant moth through a flooded village in a third-person browser game.",
     "status": "Live demo",
-    "url": "./projects/drift-newtab/",
-    "downloadUrl": "./downloads/DRIFT-NewTab.zip",
-    "sourceUrl": "",
-    "image": "./assets/project-drift-newtab.jpg",
+    "url": "./projects/mirefall/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/mirefall",
+    "image": "./assets/project-mirefall.jpg",
     "tags": [
-      "Browser extension",
-      "JavaScript"
+      "Three.js",
+      "Action game"
     ],
     "featured": false,
-    "detail": "A custom browser new-tab extension: a small experiment in making the everyday screen feel personal. The browser preview works on its own. The new-tab extension requests no site permissions. Its local clock, mood controls and search remain usable without WebGL; background motion respects the device’s motion preference.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "polymarket-lab",
-    "title": "Market Research Lab",
-    "category": "Research",
-    "summary": "A paper-only research workspace for market data, recorded hypotheses, and reproducible review.",
-    "status": "Research",
-    "url": "",
+    "id": "sable-seas",
+    "title": "Sable Seas",
+    "category": "Games",
+    "summary": "Sail between nine islands in a browser-based pirate sandbox.",
+    "status": "Live demo",
+    "url": "./projects/sable-seas/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "",
+    "image": "./assets/project-sable-seas.jpg",
     "tags": [
-      "Research",
-      "Python"
+      "Three.js",
+      "Pirate sandbox"
     ],
     "featured": false,
-    "detail": "A paper-only research workspace for market data, recorded hypotheses, and reproducible review. Research and paper experiments only. This is not a live trading service.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "ea-research-lab",
-    "title": "Strategy Research Lab",
-    "category": "Research",
-    "summary": "Historical experiments and paper-only execution tools for testing trading ideas.",
-    "status": "Research",
-    "url": "",
+    "id": "ink-out",
+    "title": "INK/OUT",
+    "category": "Games",
+    "summary": "Find a route across the rooftops of a city drawn like a comic book.",
+    "status": "Live demo",
+    "url": "./projects/ink-out/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "",
+    "image": "./assets/project-ink-out.jpg",
     "tags": [
-      "Research",
-      "Python"
+      "Three.js",
+      "Action game"
     ],
     "featured": false,
-    "detail": "Historical experiments and paper-only execution tools for testing trading ideas. Research and paper experiments only. This is not a live trading service.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "ilmar-gavilan",
-    "title": "Ilmar Gavilán",
+    "id": "umber",
+    "title": "Umber Studio",
     "category": "Web",
-    "summary": "A multi-page academic and artistic portfolio study.",
-    "status": "Live demo",
-    "url": "./projects/ilmar-gavilan/",
+    "summary": "A studio concept that pairs charcoal typography with a gallery of sample commissions.",
+    "status": "Design study",
+    "url": "./projects/umber/",
     "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-ilmar-gavilan.jpg",
+    "sourceUrl": "https://github.com/iangavilan31-dot/umber",
+    "image": "./assets/project-umber.jpg",
     "tags": [
-      "HTML",
-      "CSS",
-      "Portfolio"
+      "Next.js",
+      "Studio website"
     ],
     "featured": false,
-    "detail": "A multi-page academic and artistic portfolio study.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "ricardo-barber-shop",
-    "title": "Ricardo Barber Shop",
-    "category": "Web",
-    "summary": "An early barbershop website concept with a distinct visual direction.",
+    "id": "spectral",
+    "title": "Spectral",
+    "category": "Creative",
+    "summary": "Turn sound into moving rings of light. Switch between three ways to draw the same signal.",
     "status": "Live demo",
-    "url": "./projects/ricardo-barber-shop/",
+    "url": "./projects/spectral/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "./assets/project-ricardo-barber-shop.jpg",
+    "image": "./assets/project-spectral.png",
     "tags": [
-      "Vite",
-      "Business website"
+      "Audio reactive",
+      "Canvas"
     ],
     "featured": false,
-    "detail": "An early barbershop website concept with a distinct visual direction.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -1400,7 +725,7 @@
     "id": "nocturne",
     "title": "Nocturne",
     "category": "Web",
-    "summary": "A cinematic fashion scroll experiment with an emphasis on atmosphere.",
+    "summary": "A fashion editorial with a sequence of full-screen transitions.",
     "status": "Live demo",
     "url": "./projects/nocturne/",
     "downloadUrl": "",
@@ -1411,163 +736,115 @@
       "Motion"
     ],
     "featured": false,
-    "detail": "A cinematic fashion scroll experiment with an emphasis on atmosphere.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "nocturne-object-study",
-    "title": "Nocturne — object study",
+    "id": "blossom-and-blade",
+    "title": "Blossom & Blade",
+    "category": "Web",
+    "summary": "A virtual exhibition on samurai history and Japanese art.",
+    "status": "Live demo",
+    "url": "./projects/blossom-and-blade/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/blossom-and-blade",
+    "image": "./assets/project-blossom-and-blade.jpg",
+    "tags": [
+      "Next.js",
+      "Motion"
+    ],
+    "featured": false,
+    "detail": "",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "ethan-tajalle-conductor",
+    "title": "Ethan Tajalle — concept",
+    "category": "Web",
+    "summary": "A design study for a conductor’s concert programs and video archive. The programs use sample content.",
+    "status": "Design study",
+    "url": "./projects/ethan-tajalle-conductor/",
+    "downloadUrl": "",
+    "sourceUrl": "https://github.com/iangavilan31-dot/ethan-tajalle-conductor",
+    "image": "./assets/project-ethan-tajalle-conductor.jpg",
+    "tags": [
+      "Next.js",
+      "Website concept"
+    ],
+    "featured": false,
+    "detail": "",
+    "mascot": "",
+    "mascotSheet": "",
+    "video": "",
+    "comparison": null
+  },
+  {
+    "id": "concrete-dreams",
+    "title": "Concrete Dreams",
     "category": "Creative",
-    "summary": "An early three-dimensional object and interaction study.",
+    "summary": "Draw with a spray can on a changing wall. Each mark stays in place when the controls disappear.",
     "status": "Live demo",
-    "url": "./projects/nocturne-object-study/",
+    "url": "./projects/concrete-dreams/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "./assets/project-nocturne-object-study.jpg",
+    "image": "./assets/project-concrete-dreams.png",
     "tags": [
-      "React",
-      "Three.js"
+      "Interactive art",
+      "Canvas"
     ],
     "featured": false,
-    "detail": "An early three-dimensional object and interaction study.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "ambient-weather",
-    "title": "Ambient Weather",
-    "category": "Creative",
-    "summary": "A small browser sketch that treats weather as atmosphere.",
-    "status": "Live demo",
-    "url": "./projects/ambient-weather/",
+    "id": "main-street-barbershop",
+    "title": "Main Street",
+    "category": "Web",
+    "summary": "A bilingual barbershop concept with a film opening, service menu and booking layout.",
+    "status": "Design study",
+    "url": "./projects/main-street-barbershop/",
     "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-ambient-weather.jpg",
+    "sourceUrl": "https://github.com/iangavilan31-dot/main-street-barbershop",
+    "image": "./assets/project-main-street-barbershop.jpg",
     "tags": [
-      "HTML",
-      "Experiment"
+      "Business website",
+      "React"
     ],
     "featured": false,
-    "detail": "A small browser sketch that treats weather as atmosphere.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
   },
   {
-    "id": "knowledge-graph",
-    "title": "Knowledge Graph",
-    "category": "Creative",
-    "summary": "An early interactive sketch of connected ideas.",
-    "status": "Live demo",
-    "url": "./projects/knowledge-graph/",
+    "id": "ricardo-barber-shop",
+    "title": "Ricardo Barber Shop",
+    "category": "Web",
+    "summary": "A neighborhood barbershop concept built around walk-in hours and services.",
+    "status": "Design study",
+    "url": "./projects/ricardo-barber-shop/",
     "downloadUrl": "",
     "sourceUrl": "",
-    "image": "./assets/project-knowledge-graph.jpg",
+    "image": "./assets/project-ricardo-barber-shop.jpg",
     "tags": [
-      "Canvas",
-      "Experiment"
+      "Vite",
+      "Business website"
     ],
     "featured": false,
-    "detail": "An early interactive sketch of connected ideas.",
+    "detail": "",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
     "comparison": null
-  },
-  {
-    "id": "life-weeks",
-    "title": "Life in Weeks",
-    "category": "Apps",
-    "summary": "A compact visual experiment for thinking about time in weeks.",
-    "status": "Live demo",
-    "url": "./projects/life-weeks/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-life-weeks.jpg",
-    "tags": [
-      "HTML",
-      "Visualization"
-    ],
-    "featured": false,
-    "detail": "A compact visual experiment for thinking about time in weeks.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "shader-art",
-    "title": "Shader Art",
-    "category": "Creative",
-    "summary": "A full-screen shader sketch exploring color and real-time motion.",
-    "status": "Live demo",
-    "url": "./projects/shader-art/",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-shader-art.jpg",
-    "tags": [
-      "WebGL",
-      "Experiment"
-    ],
-    "featured": false,
-    "detail": "A full-screen shader sketch exploring color and real-time motion.",
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "",
-    "comparison": null
-  },
-  {
-    "id": "moonbite",
-    "title": "Moonbite",
-    "category": "Games",
-    "summary": "A small gardener on a spherical moon. Plant, water, explore, and survive what grows after dark.",
-    "status": "Private prototype",
-    "url": "https://moonbite-garden-survival.gamerboyhi13.chatgpt.site",
-    "downloadUrl": "",
-    "sourceUrl": "",
-    "image": "./assets/project-moonbite.png",
-    "tags": [
-      "Three.js",
-      "Spherical world",
-      "Farming survival"
-    ],
-    "featured": true,
-    "detail": {
-      "Idea": "A tiny garden with a whole moon to wander around.",
-      "Work": "A farming survival game on a real 3D spherical moon, with surface-aligned movement, planting, watering and combat. The little world can be explored around its poles and far side.",
-      "Try": "The preview shows the gardener on the moon. The linked hosted prototype requires the owner’s existing access; it is not a public release.",
-      "Development": "An original illustrated world with plants rooted to the sphere, moisture feedback and a growing set of survival interactions."
-    },
-    "mascot": "",
-    "mascotSheet": "",
-    "video": "./assets/videos/reels/moonbite.mp4",
-    "comparison": null,
-    "videoPoster": "./assets/reel-posters/moonbite.jpg",
-    "reel": {
-      "duration": 12.27,
-      "chapters": [
-        {
-          "time": 0,
-          "title": "Around the moon",
-          "description": "The gardener walks along the curved surface as the moon turns beneath them."
-        },
-        {
-          "time": 4.15,
-          "title": "Plant & water",
-          "description": "A seed is planted and the gardener pours water onto the new bed; the moisture meter drops as the soil receives it."
-        },
-        {
-          "time": 8.2,
-          "title": "The far side",
-          "description": "The gardener walks beyond the bed, passing rocks and grasses across the spherical garden."
-        }
-      ]
-    }
   }
 ]
