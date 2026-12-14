@@ -38,7 +38,7 @@
   }
   #startBtn:hover { transform: translateY(-2px); background: rgba(92,242,255,.18); box-shadow: 0 0 38px rgba(92,242,255,.35); }
   #previewBtn { color: #bfe9ff; font: inherit; background: none; border: 0; padding: 8px; text-decoration: underline; cursor: pointer; }
-  #previewNotice { position: fixed; left: 18px; top: 18px; color: #bfe9ff; font-size: 12px; z-index: 8; }
+  #previewNotice { position: fixed; left: 180px; top: 27px; color: #bfe9ff; font-size: 12px; z-index: 8; }
   #err { color: #ff8aa5; font-size: 14px; max-width: 560px; text-align: center; min-height: 18px; line-height: 1.5; }
 
   /* ---- HUD ---- */
@@ -72,9 +72,33 @@
   #help.hide { opacity: 0; }
   kbd { font-family: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
         border-radius: 4px; padding: 1px 6px; font-size: 11px; }
+#overlay{overflow-y:auto;justify-content:safe center;padding:20px 16px;box-sizing:border-box;gap:16px}
+ #overlay [hidden],button[hidden],audio[hidden]{display:none!important}
+ #overlay p,.sub{max-width:min(92vw,490px);text-align:center}
+ #music-demo,#silent,#use-tab,#back-menu{cursor:pointer;font:500 15px/1.35 system-ui,sans-serif}
+ #music-demo{padding:14px 26px;border-radius:40px;border:1px solid #97e8fb;background:#bff7ff;color:#102038}
+ #use-tab,#silent{padding:9px 12px;border:0;background:none;color:#ddf1ff;text-decoration:underline;text-underline-offset:5px;font-size:14px}
+ #back-menu{position:fixed;top:max(14px,env(safe-area-inset-top));left:15px;z-index:12;border-radius:23px;padding:10px 18px;color:white;background:#080815ca;border:1px solid #ffffff66;font-size:14px}
+ #music-demo:focus-visible,#back-menu:focus-visible,#overlay button:focus-visible,#hud button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #overlay a{font:14px system-ui,sans-serif;color:#ebdece;padding:10px;text-underline-offset:5px}
+ #err:empty{display:none}
+ #hud:focus-within{opacity:1;pointer-events:auto}
+ @media(max-height:480px){#overlay{gap:7px}#overlay h1{font-size:40px}}
+ @media(max-width:820px){#help,#fsBtn,.sep{display:none}#hud{bottom:22px;gap:4px}#hud button{padding:10px}#modeLabel{top:85px}#previewNotice{display:none}#np{bottom:98px;left:15px}#cover{width:80px;height:80px}#npTitle{font-size:22px}#npArtist{font-size:15px}#bar{width:155px}}
+ 
 </style>
+
+<!-- portfolio metadata -->
+<meta name="description" content="Turn sound into moving rings of light. Switch between three ways to draw the same signal.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:title" content="Spectral · Ian Gavilan">
+<meta property="og:description" content="Turn sound into moving rings of light. Switch between three ways to draw the same signal.">
+<meta property="og:image" content="https://iangavilan31-dot.github.io/assets/project-spectral.png">
+<meta property="og:url" content="https://iangavilan31-dot.github.io/projects/spectral/">
+<meta property="og:type" content="website">
+<style>.return-ig{position:fixed!important;top:-200px!important;left:10px!important;z-index:2147483646!important;padding:12px 16px!important;background:#132c49!important;color:white!important;font:16px/1.5 system-ui,sans-serif!important;pointer-events:auto!important}.return-ig:focus{top:10px!important}</style>
 </head>
-<body class="hidecursor">
+<body><a href="/#project=spectral" class="return-ig">Return to Spectral notes</a>
   <canvas id="c"></canvas>
 
   <div id="modeLabel"></div>
@@ -95,22 +119,21 @@
 
   <div id="overlay">
     <div class="wordmark">Spectral</div>
-    <div class="sub">
-      A live audio visualizer for your second monitor. When the share picker opens,
-      choose <b>Entire Screen</b> and tick <b>“Also share system audio”</b> — that's how it hears Spotify.
-    </div>
-    <button id="startBtn">▶ Start Visualizer</button>
-    <button id="previewBtn" type="button">Try a silent visual preview</button>
-    <div id="err"></div>
-    <div class="sub" style="opacity:.45;font-size:12px">Best in Chrome or Edge · nothing is recorded or sent anywhere — it stays on your machine.</div>
+<p class="sub">Follow the bass line of <i>Sundown</i> through three fields of light. Tap the canvas to change the pattern.</p>
+    <button type="button" id="music-demo">Play Sundown</button>
+    <div><button type="button" id="silent">Silent preview</button><button type="button" id="use-tab">Share tab audio</button></div>
+    <div id="err" role="status"></div>
+    <a href="../ember/?piece=sundown">Follow the score in Ember</a>
   </div>
-
+  <audio id="demo-track" src="../ember/assets/sundown.mp3" preload="none" hidden></audio>
+  <button type="button" id="back-menu" hidden>Stop &amp; return</button>
+  <script src="../../assets/visualizer-audio.js"></script>
 <script>
 (() => {
   const canvas = document.getElementById('c');
   const ctx = canvas.getContext('2d', { alpha: false });
   const overlay = document.getElementById('overlay');
-  const startBtn = document.getElementById('startBtn');
+
   const errEl = document.getElementById('err');
   const hud = document.getElementById('hud');
   const help = document.getElementById('help');
@@ -148,58 +171,6 @@
       r.push([b0, b1]);
     }
     return r;
-  }
-
-  async function start() {
-    errEl.textContent = '';
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { frameRate: 1 },
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-      });
-    } catch (e) {
-      errEl.textContent = 'Screen-share was cancelled or blocked. Click start and allow it to hear your audio.';
-      return;
-    }
-    const aTracks = stream.getAudioTracks();
-    if (!aTracks.length) {
-      stream.getTracks().forEach(t => t.stop());
-      errEl.innerHTML = 'No audio came through. Re-click start, pick <b>Entire Screen</b>, and make sure <b>“Also share system audio”</b> is checked.';
-      return;
-    }
-    stream.getVideoTracks().forEach(t => t.stop()); // we only want the audio
-
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const src = audioCtx.createMediaStreamSource(new MediaStream(aTracks));
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 4096;
-    analyser.smoothingTimeConstant = 0.82;
-    src.connect(analyser); // NOT to destination — avoids echo, audio still plays normally via Spotify
-
-    freq = new Uint8Array(analyser.frequencyBinCount);
-    wave = new Uint8Array(analyser.fftSize);
-    bandRanges = buildBandRanges(analyser.frequencyBinCount, audioCtx.sampleRate);
-
-    aTracks[0].addEventListener('ended', reset); // user clicked "Stop sharing"
-
-    started = true;
-    preview = false;
-    document.getElementById('previewNotice').hidden = true;
-    overlay.classList.add('gone');
-    hud.classList.remove('hide');
-    help.classList.remove('hide');
-    setTimeout(() => help.classList.add('hide'), 6000);
-    flashMode();
-  }
-
-  function reset() {
-    started = false; analyser = null;
-    overlay.classList.remove('gone');
-    hud.classList.add('hide');
-    errEl.innerHTML = 'Audio sharing stopped. Click start to begin again.';
   }
 
   function readAudio() {
@@ -406,7 +377,7 @@
   function setMode(m) {
     mode = ((m % 3) + 3) % 3;
     document.querySelectorAll('.pill[data-mode]').forEach(p =>
-      p.classList.toggle('on', +p.dataset.mode === mode));
+      {p.classList.toggle('on', +p.dataset.mode === mode);p.setAttribute('aria-pressed',String(+p.dataset.mode===mode))});
     flashMode();
   }
   function flashMode() {
@@ -416,15 +387,25 @@
     flashMode._t = setTimeout(() => modeLabel.classList.remove('show'), 1400);
   }
 
-  startBtn.addEventListener('click', start);
-  document.getElementById('previewBtn').addEventListener('click', () => {
-    preview = true;
-    overlay.classList.add('gone');
-    hud.classList.remove('hide');
-    help.classList.remove('hide');
-    document.getElementById('previewNotice').hidden = false;
-    flashMode();
-  });
+  window.connectVisualizer({
+    connect(node,rate){
+      analyser=node
+      freq=new Uint8Array(node.frequencyBinCount)
+      wave=new Uint8Array(node.fftSize)
+      bandRanges=buildBandRanges(node.frequencyBinCount,rate)
+    },
+    show(kind){
+      started=kind!=='silent'; preview=!started
+      help.classList.remove('hide')
+      document.getElementById('previewNotice').hidden=!preview
+      setMode(mode)
+    },
+    hide(){
+      started=preview=false;analyser=null
+      hud.classList.add('hide');help.classList.add('hide')
+      document.getElementById('previewNotice').hidden=true
+    }
+  })
   document.querySelectorAll('.pill[data-mode]').forEach(p =>
     p.addEventListener('click', () => setMode(+p.dataset.mode)));
   document.getElementById('fsBtn').addEventListener('click', toggleFs);
@@ -438,6 +419,7 @@
   canvas.addEventListener('click', () => { if (started || preview) setMode(mode + 1); });
 
   window.addEventListener('keydown', (e) => {
+    if(overlay.inert===false || (e.target.closest?.('button,a') && e.key===' '))return;
     if (e.key === ' ') { e.preventDefault(); if (started || preview) setMode(mode + 1); }
     else if (e.key === '1') setMode(0);
     else if (e.key === '2') setMode(1);

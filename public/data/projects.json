@@ -417,7 +417,7 @@
       "Interactive story"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "In The Body, drag the slider from the Roman sculpture to Botticelli’s Venus. Follow the bend of the free knee and the angle of the shoulders as the medium changes.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -427,7 +427,7 @@
     "id": "ember",
     "title": "Ember",
     "category": "Creative",
-    "summary": "A score you can follow by watching each part catch fire as it sounds.",
+    "summary": "Follow the viola line in two blues scores. Each note lights up as it sounds, alongside the current bar and chord.",
     "status": "Live demo",
     "url": "./projects/ember/",
     "downloadUrl": "",
@@ -438,7 +438,10 @@
       "Web Audio"
     ],
     "featured": false,
-    "detail": "Sundown uses my original score with a generated band arrangement. Ember is a procedurally composed companion piece. Both drive a visual score in the browser.",
+    "detail": [
+      "Sundown uses my original score with a generated band arrangement. Ember is a procedurally composed companion piece.",
+      "Switch pieces at the top of the screen. In Sundown, jump to Tempo primo at bar 61. The measure display follows the change from 63 to 60 beats per minute."
+    ],
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -480,7 +483,7 @@
       "Vite"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "A pianist’s website has to accommodate two very different reading speeds. You can go straight to a performance or settle in with an essay.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -501,7 +504,7 @@
       "Studio website"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Watch the outline of the central figure as the page changes sections. Its movement connects the opening image to the studio’s work.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -547,7 +550,7 @@
       "Three.js"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Street maps give each building a footprint. The model lifts those outlines into a streetscape that you can explore from above.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -568,7 +571,7 @@
       "Spatial interaction"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "The near columns move across the frame faster than the far ones. Try pointer mode to see the effect without enabling your camera.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -589,7 +592,7 @@
       "Knowledge graph"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Place two related records beside each other, then follow their connections. Each line marks a relationship worth investigating.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -610,7 +613,7 @@
       "Scroll experience"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Step inside, then scroll from the street to the stage. The record in the corner switches the music on and off.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -694,7 +697,7 @@
       "Studio website"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Follow a sample commission from the opening gallery to the project description. The businesses and brief are examples for the design study.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -715,7 +718,7 @@
       "Canvas"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Play Sundown and switch from Aurora to Rings during the same phrase. Each view draws a different pattern from the frequencies in the music. The included track works without screen sharing.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -725,7 +728,7 @@
     "id": "nocturne",
     "title": "Nocturne",
     "category": "Web",
-    "summary": "A fashion editorial with a sequence of full-screen transitions.",
+    "summary": "A five-part fashion study of silhouettes, reflections and a shifting strip of light.",
     "status": "Live demo",
     "url": "./projects/nocturne/",
     "downloadUrl": "",
@@ -736,7 +739,7 @@
       "Motion"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Five short movements follow a single change in lighting. Compare the narrow edge of light in the second movement with the reversal in the fourth.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -746,7 +749,7 @@
     "id": "blossom-and-blade",
     "title": "Blossom & Blade",
     "category": "Web",
-    "summary": "A virtual exhibition on samurai history and Japanese art.",
+    "summary": "A scrollable gallery of imagined film stills set in feudal Japan.",
     "status": "Live demo",
     "url": "./projects/blossom-and-blade/",
     "downloadUrl": "",
@@ -757,7 +760,7 @@
       "Motion"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Drag across the exhibition to move from dusk to rain to mist. Each scene pairs a still image with a short piece of writing.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -778,7 +781,7 @@
       "Website concept"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Try the program and video sections at phone width. The performance listings are illustrative. This is an independent design concept.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -788,7 +791,7 @@
     "id": "concrete-dreams",
     "title": "Concrete Dreams",
     "category": "Creative",
-    "summary": "Draw with a spray can on a changing wall. Each mark stays in place when the controls disappear.",
+    "summary": "A wall paints itself to music. Start with Sundown, then try a different track or let the wall run in silence.",
     "status": "Live demo",
     "url": "./projects/concrete-dreams/",
     "downloadUrl": "",
@@ -799,7 +802,7 @@
       "Canvas"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Start Sundown and listen for the lower instruments. A sudden rise in bass energy triggers extra marks. Tap the wall to hide the controls, then tap again to bring them back.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -820,7 +823,7 @@
       "React"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "Switch between English and Spanish. The order of the services and the booking controls stays the same in both languages.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",
@@ -841,7 +844,7 @@
       "Business website"
     ],
     "featured": false,
-    "detail": "",
+    "detail": "The mobile layout puts hours, directions and calling within easy reach of someone already on the way to the shop.",
     "mascot": "",
     "mascotSheet": "",
     "video": "",

@@ -13,3 +13,7 @@ Run `npm ci`, then `npm run dev`. The local port is 5140. Run `npm run build` an
 - Edit the landing page in `index.html`, `src/styles.css`, `src/render.js` and `src/main.js`. Vite renders the links and summaries into HTML at build time. Search, project notes and media controls enhance the static page.
 - The archived builds in `public/projects/` include changes specific to this edition. Check the chapter picker, four-part harmony example, pitch test, room navigation and material controls before replacing these builds. External sites are separate deployments.
 - Use the existing gameplay clips, stills, photo and fonts within their respective licenses and permissions. Keep the .nojekyll marker. Publish the contents of `dist/` only.
+
+## Listening demos
+
+Ember and Sundown share a score player. The piece selector changes the URL and the measure display follows the tempo map in each notes file. Both Spectral and Concrete Dreams can use Sundown through the shared audio controller in `public/assets/visualizer-audio.js`. They also support a silent mode and optional audio sharing where the browser allows it. Test playback, stop, replay and keyboard access after changing one of these pages.

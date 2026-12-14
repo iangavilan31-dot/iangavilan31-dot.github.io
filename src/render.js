@@ -28,7 +28,7 @@ export function row(p,i) {
 }
 export function details(p) {
  const info=Array.isArray(p.detail)?p.detail:[p.detail]
- const links=[p.url&&[p.url,p.url.endsWith('.zip')?'Windows download ↓':p.category==='Games'?'Play in browser':'Open project'],p.category==='Games'&&['./making/'+p.id+'/','Build notes'],p.sourceUrl&&[p.sourceUrl,'Source code']].filter(Boolean)
+ const links=[p.url&&[p.url,p.url.endsWith('.zip')?'Windows download ↓':p.category==='Games'?'Play in browser':'Open project'],['spectral','concrete-dreams','ember'].includes(p.id)&&['./projects/ember/?piece=sundown','Follow Sundown'],p.category==='Games'&&['./making/'+p.id+'/','Build notes'],p.sourceUrl&&[p.sourceUrl,'Source code']].filter(Boolean)
  return `<h2 id="detail-title">${escape(p.title)}</h2>
    <div class="label">${escape([p.status,...p.tags].join(' · '))}</div>
    <div class="actions">${links.map(([url,title])=>`<a href="${escape(url)}">${title}</a>`).join('')}</div>
